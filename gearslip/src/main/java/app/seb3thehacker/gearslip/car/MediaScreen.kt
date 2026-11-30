@@ -173,7 +173,7 @@ fun MediaScreen(app: MediaApp, onExit: () -> Unit) {
             MediaTab(stringResource(R.string.media_now_playing), tab == Tab.NOW_PLAYING, tabModifier) { tab = Tab.NOW_PLAYING }
             MediaTab(stringResource(R.string.media_up_next), tab == Tab.QUEUE, tabModifier) { tab = Tab.QUEUE }
             MediaTab(stringResource(R.string.media_browse), tab == Tab.BROWSE, tabModifier) { tab = Tab.BROWSE }
-            MediaTab(stringResource(R.string.storage_lyrics), tab == Tab.LYRICS, tabModifier) { tab = Tab.LYRICS }
+            // fair-auto : onglet Paroles retiré.
         }
         val searchButton: @Composable () -> Unit = {
             if (now.canSearch || media.canSearchLibrary) {

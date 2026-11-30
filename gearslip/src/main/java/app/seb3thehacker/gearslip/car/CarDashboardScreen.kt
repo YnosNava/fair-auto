@@ -67,7 +67,7 @@ fun CarDashboardScreen() {
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         ScreenHeader(stringResource(R.string.dash_today))
-        WeatherCard(context)
+        // fair-auto : carte météo retirée.
         AgendaCard(context)
         NotificationsSection()
     }

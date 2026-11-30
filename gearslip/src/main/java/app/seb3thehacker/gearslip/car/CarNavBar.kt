@@ -700,11 +700,7 @@ private fun DockedPill(navigator: CarNavigator, now: app.seb3thehacker.gearslip.
                 modifier = Modifier.fillMaxHeight().padding(horizontal = 4.dp),
                 arrangement = Arrangement.spacedBy(6.dp),
             ) {
-                GsIconButton(
-                    androidx.compose.ui.graphics.vector.ImageVector.vectorResource(R.drawable.lyrics_24),
-                    stringResource(R.string.storage_lyrics), navigator::showSideLyrics,
-                    size = 36.dp, iconSize = 20.dp,
-                )
+                // fair-auto : bouton Paroles retiré.
                 GsIconButton(
                     if (playerLeft) MediaIcons.DockLeftOpen else MediaIcons.DockRightOpen,
                     stringResource(R.string.navbar_close_panel),

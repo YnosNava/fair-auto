@@ -54,6 +54,9 @@ class LyricsResult(val lines: List<LyricLine>, val synced: Boolean, val source: 
  * A miss (no lyrics found) is cached in memory only - not on disk - so a transient lookup failure
  * doesn't harden into a permanent "no lyrics" the next time the same track plays.
  */
+/** fair-auto : paroles désactivées. */
+private const val FAIR_AUTO_NO_LYRICS = true
+
 object Lyrics {
 
     private val cache = HashMap<String, LyricsResult?>()
@@ -416,6 +419,8 @@ object Lyrics {
     }
 
     private fun get(url: String): String? {
+        // fair-auto : paroles retirées. Aucune requête vers BetterLyrics, LRCLIB ni KuGou.
+        if (FAIR_AUTO_NO_LYRICS) return null
         val connection = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 5_000
             readTimeout = 8_000

@@ -54,6 +54,9 @@ sealed interface WeatherState {
  * The location is the phone's last fix if it is recent, otherwise a fresh one is requested, so
  * a phone that has been idle does not leave the card on "unavailable".
  */
+/** fair-auto : météo désactivée. */
+private const val FAIR_AUTO_NO_WEATHER = true
+
 object Weather {
 
     private const val TTL_MS = 30 * 60 * 1000L
@@ -81,6 +84,8 @@ object Weather {
 
     /** Runs off the main thread. Fresh data younger than [TTL_MS] is kept unless [force]. */
     fun refresh(context: Context, force: Boolean = false) {
+        // fair-auto : météo retirée. Aucune requête (ni position) vers open-meteo.com.
+        if (FAIR_AUTO_NO_WEATHER) return
         if (!mayLocate) return
         val current = flow.value
         if (!force && current is WeatherState.Ready && System.currentTimeMillis() - current.data.fetchedAt < TTL_MS) return
