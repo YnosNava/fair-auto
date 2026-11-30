@@ -1,1 +1,1 @@
-See [CHANGELOG.md](https://github.com/psychobarge/graphene-auto/blob/main/CHANGELOG.md) for what changed.
+See [CHANGELOG.md](https://github.com/YnosNava/fair-auto/blob/main/CHANGELOG.md) for what changed.

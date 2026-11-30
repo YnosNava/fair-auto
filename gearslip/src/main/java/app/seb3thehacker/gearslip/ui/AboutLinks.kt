@@ -38,7 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 
 /** Where Graphene Auto lives outside the app: support, the chat room, and the code. */
 internal object GearslipLinks {
-    const val SOURCE = "https://github.com/psychobarge/graphene-auto"
+    const val SOURCE = "https://github.com/YnosNava/fair-auto"
     const val CARS = "$SOURCE/blob/main/CARS.md"
 
     /** This version's release notes on GitHub; every release is tagged v plus its version name. */
