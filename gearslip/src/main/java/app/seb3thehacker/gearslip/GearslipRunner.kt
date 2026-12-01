@@ -514,10 +514,22 @@ class GearslipRunner(
         var body = ByteArray(0)
         icons.take(3).forEachIndexed { i, png -> body += Protobuf.bytesField(i + 1, png) } // small, medium, large icon
         body += Protobuf.stringField(4, "fair-auto") + // label_text
-            Protobuf.stringField(5, Build.MODEL) // device_name
+            Protobuf.stringField(5, phoneName()) // device_name
         if (!plainDiscovery) body += Protobuf.bytesField(6, Protobuf.stringField(1, java.util.UUID.randomUUID().toString())) // session ID
         send(MSG_SERVICE_DISCOVERY_REQUEST, body, encrypted = true)
         log.i("-> ServiceDiscoveryRequest (encrypted, ${if (plainDiscovery) "short, as this car asked" else "${icons.size} icons"}, ${body.size} bytes)")
+    }
+
+    /**
+     * fair-auto : le nom donné au téléphone dans ses réglages (le même que son nom Bluetooth),
+     * pour que la voiture affiche un seul nom pour Android Auto et le Bluetooth. Le modèle sinon.
+     */
+    private fun phoneName(): String {
+        val context = app.seb3thehacker.gearslip.car.CarEnvironment.appContext
+        val name = context?.let {
+            runCatching { android.provider.Settings.Global.getString(it.contentResolver, android.provider.Settings.Global.DEVICE_NAME) }.getOrNull()
+        }
+        return name?.trim()?.takeIf { it.isNotEmpty() } ?: Build.MODEL
     }
 
     private fun onServiceDiscoveryResponse(body: ByteArray) {
