@@ -31,7 +31,12 @@ jobs:
           EOF
 
       - name: Build release APK
-        run: ./gradlew :gearslip:assembleRelease
+        # fair-auto : la version de l'appli suit le tag (v0.3.2-alpha -> 0.3.2-alpha), et le
+        # numéro interne augmente à chaque compilation, pour que le bouton de mise à jour marche.
+        run: |
+          ./gradlew :gearslip:assembleRelease \
+            -PgearslipVersionName="${GITHUB_REF_NAME#v}" \
+            -PgearslipVersionCode=$((1000 + GITHUB_RUN_NUMBER))
 
       - name: Locate APK
         id: apk
