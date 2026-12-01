@@ -288,7 +288,14 @@ class GearslipActivity : ComponentActivity(), Projection {
 
     private fun askAudioCapture() {
         val manager = getSystemService(MediaProjectionManager::class.java)
-        runCatching { audioConsent.launch(manager.createScreenCaptureIntent()) }
+        // fair-auto : pour le son, seul « Tout l'écran » capte toutes les applis (Deezer, voix…).
+        // Depuis Android 14, on demande directement l'écran entier, sans le choix « Une appli ».
+        val intent = if (android.os.Build.VERSION.SDK_INT >= 34) {
+            manager.createScreenCaptureIntent(android.media.projection.MediaProjectionConfig.createConfigForDefaultDisplay())
+        } else {
+            manager.createScreenCaptureIntent()
+        }
+        runCatching { audioConsent.launch(intent) }
             .onFailure {
                 GearslipLog.e("could not ask for audio capture", it)
                 CarAudio.denied()
