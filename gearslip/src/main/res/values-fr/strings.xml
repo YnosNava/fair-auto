@@ -960,6 +960,9 @@
     <string name="car_apps_as_messaging">Messages</string>
     <string name="car_apps_as_messaging_note">Ses notifications, lues à voix haute, avec réponses.</string>
     <string name="car_apps_added_by_you">Ajoutée par vous</string>
+    <string name="car_apps_mic_allowed">Micro de la voiture autorisé</string>
+    <string name="car_apps_mic_grant">Autoriser %1$s à utiliser le micro de la voiture</string>
+    <string name="car_apps_mic_revoke">Retirer à %1$s le micro de la voiture</string>
     <string name="car_apps_remove">Retirer %1$s</string>
     <string name="cert_link">Télécharger depuis un lien</string>
     <string name="cert_link_sub">Un fichier de certificat de confiance, à une adresse que vous collez</string>

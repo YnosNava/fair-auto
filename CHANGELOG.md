@@ -3,6 +3,13 @@
 Graphene Auto's own versions, newest first. Like Gearslip, it is alpha software. Its version
 numbers are its own, not Gearslip's; each release says which Gearslip release it brings in.
 
+## 0.3.2-alpha (2026-12-01)
+
+### Added
+- Car apps can use the car's microphone, one app at a time, once you allow it: tap the microphone
+  next to the app in Apps on the phone. Off for every app until then. An allowed app records
+  through the Car App Library (`CarAudioRecord`); while it does, fair-auto's own voice can't.
+
 ## 0.3.0-alpha (2026-11-24)
 
 ### Added

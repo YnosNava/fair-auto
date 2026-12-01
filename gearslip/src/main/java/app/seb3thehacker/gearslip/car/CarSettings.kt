@@ -80,6 +80,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
     private const val KEY_PINNED = "car_pinned_apps"
     private const val KEY_APP_ORDER = "car_app_order"
     private const val KEY_HIDDEN_APPS = "car_hidden_apps"
+    private const val KEY_MIC_APPS = "car_mic_apps"
     private const val KEY_CONTACT_TILES = "car_contact_tiles"
     private const val KEY_EXPERIMENTAL_FEATURES = "car_experimental_features"
     private const val KEY_SYSTEM_SPEECH = "car_system_speech"
@@ -137,6 +138,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private val pinnedFlow = MutableStateFlow<Set<String>>(emptySet())
     private val appOrderFlow = MutableStateFlow<List<String>>(emptyList())
     private val hiddenAppsFlow = MutableStateFlow<Set<String>>(emptySet())
+    private val micAppsFlow = MutableStateFlow<Set<String>>(emptySet())
     private val experimentalFeaturesFlow = MutableStateFlow(false)
     private val systemSpeechFlow = MutableStateFlow(false)
     private val carSensorsFlow = MutableStateFlow(false)
@@ -236,6 +238,17 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
 
     /** The tiles left out of the car's app drawer, by [Entry.componentId]. */
     val hiddenApps: StateFlow<Set<String>> = hiddenAppsFlow
+
+    /** Packages of the car apps allowed to record through the car's microphone. Off for every app until ticked. */
+    val micApps: StateFlow<Set<String>> = micAppsFlow
+
+    fun micAllowed(packageName: String): Boolean = packageName in micAppsFlow.value
+
+    fun setMicAllowed(packageName: String, allowed: Boolean) {
+        val next = if (allowed) micAppsFlow.value + packageName else micAppsFlow.value - packageName
+        micAppsFlow.value = next
+        AppSettings.putString(app, KEY_MIC_APPS, next.joinToString(","))
+    }
 
     /** Flattened component names of the map and media apps used last, brought back on connect. */
     val lastNav: StateFlow<String?> = lastNavFlow
@@ -430,6 +443,8 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         appOrderFlow.value = AppSettings.getString(app, KEY_APP_ORDER, "")
             .split(",").filter { it.isNotEmpty() }
         hiddenAppsFlow.value = AppSettings.getString(app, KEY_HIDDEN_APPS, "")
+            .split(",").filter { it.isNotEmpty() }.toSet()
+        micAppsFlow.value = AppSettings.getString(app, KEY_MIC_APPS, "")
             .split(",").filter { it.isNotEmpty() }.toSet()
         // Pins saved before hiding also unpinned (see [setAppHidden]).
         pinnedFlow.value -= hiddenAppsFlow.value
