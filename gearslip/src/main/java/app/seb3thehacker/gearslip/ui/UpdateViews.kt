@@ -125,7 +125,11 @@ private fun statusLine(state: State): String = when (state) {
  *   Triple(UpdateChecker.Channel.BETA, "Beta", "Test versions that are nearly done"),
  *   Triple(UpdateChecker.Channel.ALPHA, "Alpha", "Every test version, first. Expect bugs"),
  */
-private val CHANNELS = emptyList<Triple<UpdateChecker.Channel, String, String>>()
+// fair-auto : ses versions sortent en pré-version alpha, le choix du canal est donc utile.
+private val CHANNELS = listOf(
+    Triple(UpdateChecker.Channel.STABLE, "Stable", "Seulement les versions finales"),
+    Triple(UpdateChecker.Channel.ALPHA, "Alpha", "Toutes les versions de test, en premier"),
+)
 
 /** The one Settings row for updates. Checking, the channel and automatic checks all sit behind it. */
 @Composable

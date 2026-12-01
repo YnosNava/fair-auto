@@ -53,7 +53,6 @@ jobs:
           # The hand-written notes go first; GitHub adds the full changelog link under them.
           body_path: .github/release-notes.md
           generate_release_notes: true
-          # fair-auto : chaque version est publiée comme la dernière, pour que le bouton de
-          # mise à jour la trouve quel que soit le canal choisi dans l'appli.
-          prerelease: false
-          make_latest: true
+          # fair-auto : chaque version sort en pré-version alpha. L'appli la trouve sur le canal
+          # Alpha, réglé par défaut et modifiable dans Paramètres > Mises à jour.
+          prerelease: true
