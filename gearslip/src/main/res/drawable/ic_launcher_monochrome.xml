@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The foreground in one colour, for Android's themed icons. -->
+<!-- fair-auto, version monochrome pour les icônes thématiques. Source : docs/icon/icon.svg. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Mis à l'échelle dans la zone sûre de 66 dp. -->
     <group android:pivotX="54" android:pivotY="54" android:scaleX="0.84" android:scaleY="0.84">
         <path
-            android:pathData="M54,24 L80,39 L80,69 L54,84 L28,69 L28,39Z"
-            android:strokeColor="#FF000000"
-            android:strokeWidth="4"
-            android:strokeLineJoin="round"/>
+            android:pathData="M54,29 A25,25 0 1,1 54,79 A25,25 0 1,1 54,29Z"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="5.5"/>
         <path
-            android:pathData="M41,76 L51.5,40 M67,76 L56.5,40"
-            android:strokeColor="#FF000000"
-            android:strokeWidth="4"
+            android:pathData="M29.5,57.5 L44.5,55.5 M78.5,57.5 L63.5,55.5 M54,64.5 L54,78.5"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="5.5"
             android:strokeLineCap="round"/>
         <path
-            android:pathData="M52.6,64 L55.4,64 L55.8,71 L52.2,71Z M53,52 L55,52 L55.3,58 L52.7,58Z M53.4,43 L54.6,43 L54.8,47.5 L53.2,47.5Z M54,19.5 A4.5,4.5 0 1,1 54,28.5 A4.5,4.5 0 1,1 54,19.5Z M80,34.5 A4.5,4.5 0 1,1 80,43.5 A4.5,4.5 0 1,1 80,34.5Z M80,64.5 A4.5,4.5 0 1,1 80,73.5 A4.5,4.5 0 1,1 80,64.5Z M54,79.5 A4.5,4.5 0 1,1 54,88.5 A4.5,4.5 0 1,1 54,79.5Z M28,64.5 A4.5,4.5 0 1,1 28,73.5 A4.5,4.5 0 1,1 28,64.5Z M28,34.5 A4.5,4.5 0 1,1 28,43.5 A4.5,4.5 0 1,1 28,34.5Z"
-            android:fillColor="#FF000000"/>
+            android:pathData="M54,43 A11,11 0 1,1 54,65 A11,11 0 1,1 54,43Z M54,44.7 A9.3,9.3 0 1,1 54,63.3 A9.3,9.3 0 1,1 54,44.7Z M54,45.7 A8.3,8.3 0 1,0 54,62.3 A8.3,8.3 0 1,0 54,45.7Z M52.9,47.2 L55.1,47.2 L55.1,52.9 L60.8,52.9 L60.8,55.1 L55.1,55.1 L55.1,60.8 L52.9,60.8 L52.9,55.1 L47.2,55.1 L47.2,52.9 L52.9,52.9Z"
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"/>
     </group>
 </vector>

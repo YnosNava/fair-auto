@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The launcher icon's hexagon, cropped to its edges, for the "Works with Graphene Auto" mark. -->
+<!-- Le volant de l'icône, recadré, pour la marque « Fonctionne avec fair-auto ». -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="69"
-    android:viewportHeight="69">
-    <group android:translateX="-19.5" android:translateY="-19.5">
+    android:viewportWidth="58"
+    android:viewportHeight="58">
+    <group android:translateX="-25" android:translateY="-25">
         <path
-            android:pathData="M54,24 L80,39 L80,69 L54,84 L28,69 L28,39Z M41,76 L51.5,40 M67,76 L56.5,40"
+            android:pathData="M54,29 A25,25 0 1,1 54,79 A25,25 0 1,1 54,29Z"
             android:strokeColor="#FF000000"
-            android:strokeWidth="5"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"/>
+            android:strokeWidth="5.5"/>
         <path
-            android:pathData="M54,18.5 A5.5,5.5 0 1,1 54,29.5 A5.5,5.5 0 1,1 54,18.5Z M80,33.5 A5.5,5.5 0 1,1 80,44.5 A5.5,5.5 0 1,1 80,33.5Z M80,63.5 A5.5,5.5 0 1,1 80,74.5 A5.5,5.5 0 1,1 80,63.5Z M54,78.5 A5.5,5.5 0 1,1 54,89.5 A5.5,5.5 0 1,1 54,78.5Z M28,63.5 A5.5,5.5 0 1,1 28,74.5 A5.5,5.5 0 1,1 28,63.5Z M28,33.5 A5.5,5.5 0 1,1 28,44.5 A5.5,5.5 0 1,1 28,33.5Z"
-            android:fillColor="#FF000000"/>
+            android:pathData="M29.5,57.5 L44.5,55.5 M78.5,57.5 L63.5,55.5 M54,64.5 L54,78.5"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="5.5"
+            android:strokeLineCap="round"/>
+        <path
+            android:pathData="M54,43 A11,11 0 1,1 54,65 A11,11 0 1,1 54,43Z M54,44.7 A9.3,9.3 0 1,1 54,63.3 A9.3,9.3 0 1,1 54,44.7Z M54,45.7 A8.3,8.3 0 1,0 54,62.3 A8.3,8.3 0 1,0 54,45.7Z M52.9,47.2 L55.1,47.2 L55.1,52.9 L60.8,52.9 L60.8,55.1 L55.1,55.1 L55.1,60.8 L52.9,60.8 L52.9,55.1 L47.2,55.1 L47.2,52.9 L52.9,52.9Z"
+            android:fillColor="#FF000000"
+            android:fillType="evenOdd"/>
     </group>
 </vector>
