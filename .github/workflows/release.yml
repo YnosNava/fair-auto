@@ -41,8 +41,8 @@ jobs:
       - name: Locate APK
         id: apk
         run: |
-          # The build moves its APKs to <root>/build/GrapheneAuto-<variant>.apk (see renameApk).
-          apk=build/GrapheneAuto-release.apk
+          # The build moves its APKs to <root>/build/fair-auto-<variant>.apk (see renameApk).
+          apk=build/fair-auto-release.apk
           test -f "$apk" || { echo "no APK at $apk"; ls -R build | head -50; exit 1; }
           echo "path=$apk" >> "$GITHUB_OUTPUT"
 

@@ -92,7 +92,7 @@ L'appli ne se connecte que pour :
 ./gradlew :gearslip:assembleDebug
 ```
 
-The APK lands at `build/GrapheneAuto-debug.apk`.
+The APK lands at `build/fair-auto-debug.apk`.
 
 A release build needs a signing key. Copy `keystore.properties.example` to
 `keystore.properties`, fill in your own values, and run

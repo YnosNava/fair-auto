@@ -324,7 +324,7 @@ object UpdateChecker {
         flow.value = State.Downloading(release, 0f)
         Thread({
             val dir = updatesDir(app).apply { deleteRecursively(); mkdirs() }
-            val apk = File(dir, "GrapheneAuto-${release.version}.apk")
+            val apk = File(dir, "fair-auto-${release.version}.apk")
             flow.value = runCatching {
                 fetchApk(release, apk)
                 GearslipLog.i("update: downloaded ${release.version}")
@@ -470,7 +470,7 @@ object UpdateChecker {
             connectTimeout = 15_000
             readTimeout = 15_000
             setRequestProperty("Accept", "application/vnd.github+json")
-            setRequestProperty("User-Agent", "GrapheneAuto/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "fair-auto/${BuildConfig.VERSION_NAME}")
         }
         try {
             if (conn.responseCode == 404) return null // no stable release yet
@@ -510,7 +510,7 @@ object UpdateChecker {
         val conn = (URL(release.apkUrl).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
             readTimeout = 30_000
-            setRequestProperty("User-Agent", "GrapheneAuto/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "fair-auto/${BuildConfig.VERSION_NAME}")
         }
         try {
             if (conn.responseCode !in 200..299) error("GitHub answered ${conn.responseCode}")
