@@ -126,7 +126,8 @@ object UpdateChecker {
     fun channel(context: Context): Channel {
         val p = prefs(context)
         p.getString(KEY_CHANNEL, null)?.let { saved -> Channel.entries.firstOrNull { it.name == saved }?.let { return it } }
-        return if (p.getBoolean(KEY_BETA, false)) Channel.ALPHA else Channel.STABLE
+        // fair-auto : toutes ses versions sont des pré-versions alpha, donc Alpha par défaut.
+        return Channel.ALPHA
     }
 
     /**
