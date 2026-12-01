@@ -53,7 +53,7 @@ jobs:
           # The hand-written notes go first; GitHub adds the full changelog link under them.
           body_path: .github/release-notes.md
           generate_release_notes: true
-          # Every release starts as a pre-release: only phones on the Alpha update channel get it.
-          # Once it's tested, untick pre-release on GitHub and everyone gets it.
+          # fair-auto : chaque version est publiée comme la dernière, pour que le bouton de
+          # mise à jour la trouve quel que soit le canal choisi dans l'appli.
           prerelease: false
           make_latest: true
