@@ -422,6 +422,7 @@ private fun AppRows() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val apps by LauncherCache.state.collectAsState()
     val hidden by CarSettings.hiddenApps.collectAsState()
+    val micApps by CarSettings.micApps.collectAsState()
     // Its own scan, so an app installed since the last drive is here to choose.
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { LauncherCache.load(context, force = true) } }
     val rows = apps.orEmpty().mapNotNull { entry -> entry.componentId?.let { it to entry } }
@@ -434,11 +435,17 @@ private fun AppRows() {
         val shown = id !in hidden
         val pkg = entry.media?.component?.packageName ?: entry.messaging?.packageName
         val added = pkg != null && custom.orEmpty().any { it.packageName == pkg }
+        // Car screens (Car App Library) may ask for the car's microphone; each needs the driver's yes.
+        val micPkg = entry.template?.component?.packageName
+        val micOn = micPkg != null && micPkg in micApps
         if (i > 0) SettingsDivider()
         SettingsRow(
             entry.label,
             Modifier.toggleable(shown, role = Role.Checkbox) { CarSettings.setAppHidden(id, !it) },
-            subtitle = if (added) stringResource(R.string.car_apps_added_by_you) else null,
+            subtitle = listOfNotNull(
+                if (added) stringResource(R.string.car_apps_added_by_you) else null,
+                if (micOn) stringResource(R.string.car_apps_mic_allowed) else null,
+            ).joinToString(" · ").ifEmpty { null },
             leading = {
                 Box {
                     entry.icon?.let { Image(it, contentDescription = null, Modifier.size(40.dp)) }
@@ -455,6 +462,16 @@ private fun AppRows() {
             },
             trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (micPkg != null) {
+                        androidx.compose.material3.IconButton({ CarSettings.setMicAllowed(micPkg, !micOn) }) {
+                            Icon(
+                                androidx.compose.ui.res.painterResource(R.drawable.mic_24),
+                                stringResource(if (micOn) R.string.car_apps_mic_revoke else R.string.car_apps_mic_grant, entry.label),
+                                tint = if (micOn) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
+                            )
+                        }
+                    }
                     if (added && pkg != null) {
                         androidx.compose.material3.IconButton({
                             app.seb3thehacker.gearslip.host.CustomCarApps.remove(context, pkg)

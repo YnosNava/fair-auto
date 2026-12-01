@@ -234,6 +234,7 @@ class CarAppConnection(private val context: Context, private val session: Sessio
 
     private fun disconnect(keepLocation: Boolean) {
         main.removeCallbacks(handshakeTimeout)
+        CarMicLender.stop(component?.packageName)
         hardware.stop()
         clearToasts()
         lent?.let { sendSurfaceDestroyed(it) }
@@ -683,7 +684,15 @@ class CarAppConnection(private val context: Context, private val session: Sessio
         override fun dismissAlert(alertId: Int) {
             main.post { app.seb3thehacker.gearslip.car.CarAlerts.dismiss(owner, alertId) }
         }
-        override fun openMicrophone(request: Bundleable?): Bundleable? = null
+        /** The car's microphone, for the apps the driver allowed in Apps (off for every app until then). */
+        override fun openMicrophone(request: Bundleable?): Bundleable? {
+            val pkg = component?.packageName ?: return null
+            if (!app.seb3thehacker.gearslip.car.CarSettings.micAllowed(pkg)) {
+                GearslipLog.i("host: $pkg asked for the car microphone - not allowed in Apps")
+                return null
+            }
+            return CarMicLender.open(pkg, request)
+        }
     }
 
     private val _trip = MutableStateFlow<androidx.car.app.navigation.model.Trip?>(null)

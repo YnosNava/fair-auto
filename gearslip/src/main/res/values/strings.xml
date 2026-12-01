@@ -1017,6 +1017,9 @@
     <string name="car_apps_as_messaging">Messages</string>
     <string name="car_apps_as_messaging_note">Its notifications, read aloud, with replies.</string>
     <string name="car_apps_added_by_you">Added by you</string>
+    <string name="car_apps_mic_allowed">Car microphone allowed</string>
+    <string name="car_apps_mic_grant">Let %1$s use the car microphone</string>
+    <string name="car_apps_mic_revoke">Stop %1$s using the car microphone</string>
     <string name="car_apps_remove">Remove %1$s</string>
     <string name="cert_link">Download from a link</string>
     <string name="cert_link_sub">A certificate file you trust, at an address you paste</string>
