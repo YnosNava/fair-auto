@@ -48,7 +48,7 @@ class GearslipRunner(
     private val vehicleProfileFor: (ServiceDiscovery.HeadUnitInfo) -> VehicleProfile? = { null },
     /** Over Wi-Fi rather than USB: the video is sent smaller so the link keeps up. */
     private val wireless: Boolean = false,
-    /** Graphene Auto's icon as 32, 64 and 128 px PNGs, for the car's phone tile. See [PhoneIcons]. */
+    /** fair-auto's icon as 32, 64 and 128 px PNGs, for the car's phone tile. See [PhoneIcons]. */
     private val phoneIcons: () -> List<ByteArray> = { emptyList() },
 ) {
     private val log = GearslipLog.tagged("PROTO")
@@ -508,12 +508,12 @@ class GearslipRunner(
      */
     private fun sendServiceDiscoveryRequest() {
         // A 2019 Fiat 500's Uconnect hangs up on the full request (issue #91), so a car that has
-        // done that before gets the short one Graphene Auto sent until 0.3.39: label and model only.
+        // done that before gets the short one fair-auto sent until 0.3.39: label and model only.
         plainDiscovery = ServiceDiscoveryQuirks.wantsPlain(tls.headUnitKey)
         val icons = if (plainDiscovery) emptyList() else runCatching(phoneIcons).getOrDefault(emptyList())
         var body = ByteArray(0)
         icons.take(3).forEachIndexed { i, png -> body += Protobuf.bytesField(i + 1, png) } // small, medium, large icon
-        body += Protobuf.stringField(4, "Graphene Auto") + // label_text
+        body += Protobuf.stringField(4, "fair-auto") + // label_text
             Protobuf.stringField(5, Build.MODEL) // device_name
         if (!plainDiscovery) body += Protobuf.bytesField(6, Protobuf.stringField(1, java.util.UUID.randomUUID().toString())) // session ID
         send(MSG_SERVICE_DISCOVERY_REQUEST, body, encrypted = true)
@@ -648,10 +648,10 @@ class GearslipRunner(
             onPausedForNow = { CarServices.pausePhoneMediaForNow() },
             onGivenBack = { CarServices.resumePhoneMedia() },
         )
-        // A car known to switch Bluetooth music off gets it through Graphene Auto, whatever the setting.
+        // A car known to switch Bluetooth music off gets it through fair-auto, whatever the setting.
         CarSettings.carConnected(ServiceDiscovery.findBluetoothService(serviceDiscoveryResponse)?.carAddress)
         if (CarSettings.pipesNow) {
-            if (!CarSettings.pipeAudio.value) log.i("this car turns Bluetooth music off, so music goes through Graphene Auto")
+            if (!CarSettings.pipeAudio.value) log.i("this car turns Bluetooth music off, so music goes through fair-auto")
             openChannel(media.serviceId)
         } else {
             // Many cars switch their source to Android Auto the moment this channel opens, which
@@ -747,7 +747,7 @@ class GearslipRunner(
     /**
      * GM's own channel ("com.gm.vip"), opened in GM cars only. Issue #18: a 2021 Bolt ends every
      * session about 25 s in, and of the channels it offers, this is the one a Dacia that stays
-     * connected doesn't have. What GM sends on it is private, so Graphene Auto only opens it and logs
+     * connected doesn't have. What GM sends on it is private, so fair-auto only opens it and logs
      * what arrives, by message id and size.
      */
     private fun startVendorChannel(serviceDiscoveryResponse: ByteArray) {
@@ -758,7 +758,7 @@ class GearslipRunner(
         log.i("-> ChannelOpenRequest on GM's channel ${gm.serviceId}")
         openChannel(gm.serviceId)
         // Opening GM's channel and pinging the car didn't stop the Bolt hanging up, so a GM car
-        // also gets the two channels Graphene Auto had never opened: Bluetooth and Wi-Fi projection.
+        // also gets the two channels fair-auto had never opened: Bluetooth and Wi-Fi projection.
         // Only what arrives on them is logged, by message id and size, until one turns out to matter.
         CarBluetooth.announce("a GM car, issue #18")
         ServiceDiscovery.findWifiProjectionService(serviceDiscoveryResponse)?.let { channel ->
@@ -821,7 +821,7 @@ class GearslipRunner(
      * Every sensor type the head unit advertised, subscribed to at once - there is no screen
      * to pick and choose yet, this is meant to show everything reachable. [CarSensors] answers
      * every request with "unsupported" today per BUILDING_APPS.md's line to third-party apps, but
-     * that's a promise made to apps Graphene Auto hosts, not to what Graphene Auto itself may ask a real
+     * that's a promise made to apps fair-auto hosts, not to what fair-auto itself may ask a real
      * head unit for over this same channel.
      */
     private fun startSensorChannel(serviceDiscoveryResponse: ByteArray) {
@@ -1340,7 +1340,7 @@ class GearslipRunner(
         }
     }
 
-    /** Whether the car is showing Graphene Auto; false while it shows its own interface. */
+    /** Whether the car is showing fair-auto; false while it shows its own interface. */
     @Volatile private var videoProjected = true
     /** The encoder's SPS/PPS, resent when the car hands its screen back. */
     @Volatile private var lastCodecConfig: ByteArray? = null
@@ -1413,7 +1413,7 @@ class GearslipRunner(
      * The 2017 Pilot (protocol 1.0) still kept its screen with the channel open, so the second
      * request also names the display's channel, as cars of the Pilot's age may need.
      * This runs whether or not the media channel was open: a 2020 Civic with music through
-     * Graphene Auto opened it at connect, so on 0.3.40 it never heard the second request (issue #43).
+     * fair-auto opened it at connect, so on 0.3.40 it never heard the second request (issue #43).
      * The car also hears which phone this is over Bluetooth (see [CarBluetooth.onScreenWithheld]),
      * which Hondas may wait for; its answer asks for the screen once more.
      */
@@ -1470,7 +1470,7 @@ class GearslipRunner(
     /**
      * Android Auto pings the car too, not only answers its pings; either side may. A 2021 Bolt
      * hangs up 25 seconds into every drive while its own pings get answered and GM's channel is
-     * open (issue #18), so the one thing left that a real phone sends and Graphene Auto didn't is this.
+     * open (issue #18), so the one thing left that a real phone sends and fair-auto didn't is this.
      */
     private fun startPhonePings() {
         Thread({
@@ -1479,7 +1479,7 @@ class GearslipRunner(
                     send(MSG_PING_REQUEST, Protobuf.varintField(1, System.nanoTime() / 1_000), encrypted = true)
                 }.onFailure { return@Thread }
                 pingsSent++
-                if (pingsSent == 1) log.i("-> PingRequest (Graphene Auto pings the car once a second)")
+                if (pingsSent == 1) log.i("-> PingRequest (fair-auto pings the car once a second)")
                 try {
                     Thread.sleep(PHONE_PING_MS)
                 } catch (e: InterruptedException) {
@@ -1557,7 +1557,7 @@ class GearslipRunner(
             State.DONE -> SessionStatus.disconnected()
             State.WAIT_VERSION -> SessionStatus.failed(
                 "Head unit never started talking",
-                "The connection opened but the head unit sent nothing. Check the phone is set to use Graphene Auto for this USB accessory.",
+                "The connection opened but the head unit sent nothing. Check the phone is set to use fair-auto for this USB accessory.",
             )
             State.TLS_HANDSHAKE, State.WAIT_AUTH -> SessionStatus.failed(
                 "Connection dropped during setup",

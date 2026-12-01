@@ -476,7 +476,7 @@ private fun BrowseAppScreen(navigator: CarNavigator) {
 
 private const val APP_START_TIMEOUT_MS = 15_000L
 
-/** What a car app that won't run under Graphene Auto gets instead of a loading screen that never ends. */
+/** What a car app that won't run under fair-auto gets instead of a loading screen that never ends. */
 @Composable
 private fun AppWontStart(app: String, onBack: () -> Unit) {
     Column(

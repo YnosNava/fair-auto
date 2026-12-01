@@ -36,7 +36,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 
-/** Where Graphene Auto lives outside the app: support, the chat room, and the code. */
+/** Where fair-auto lives outside the app: support, the chat room, and the code. */
 internal object GearslipLinks {
     const val SOURCE = "https://github.com/YnosNava/fair-auto"
     const val CARS = "$SOURCE/blob/main/CARS.md"

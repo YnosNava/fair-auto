@@ -489,7 +489,7 @@ private fun AppRows() {
 
 /**
  * Picks an installed app the car doesn't list, then whether it's music or messages (issue #84).
- * Music plays through Graphene Auto's player from the app's playback session; messages show from its
+ * Music plays through fair-auto's player from the app's playback session; messages show from its
  * notifications. Neither needs the app to support Android Auto.
  */
 @Composable
@@ -579,7 +579,7 @@ private fun ContactRows() {
     }
     val tiles by CarSettings.contactTiles.collectAsState()
     val entries by ContactTiles.state.collectAsState()
-    // Picked on this visit but out of Graphene Auto's sight (Contact Scopes): gone at the next scan.
+    // Picked on this visit but out of fair-auto's sight (Contact Scopes): gone at the next scan.
     var unseen by remember { mutableStateOf(emptySet<String>()) }
     val scope = rememberCoroutineScope()
     // Drops a contact deleted since the last drive, and reads the photos for the rows.
@@ -702,7 +702,7 @@ private fun WebPageRow() {
     }
 }
 
-/** How music reaches the car: by Bluetooth as usual, or through Graphene Auto over USB. Same choice as setup. */
+/** How music reaches the car: by Bluetooth as usual, or through fair-auto over USB. Same choice as setup. */
 @Composable
 internal fun CarAudioSection() {
     val usb by CarSettings.pipeAudio.collectAsState()

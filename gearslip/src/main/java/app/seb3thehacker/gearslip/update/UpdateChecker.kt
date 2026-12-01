@@ -36,7 +36,7 @@ import java.net.URL
 import java.security.MessageDigest
 
 /**
- * Looks for a newer Graphene Auto on GitHub and installs it through Android's own installer.
+ * Looks for a newer fair-auto on GitHub and installs it through Android's own installer.
  *
  * Which releases count depends on the driver's channel. Stable takes only GitHub's "latest"
  * release, which leaves out pre-releases and drafts. Beta adds pre-releases tagged "beta", and
@@ -49,7 +49,7 @@ import java.security.MessageDigest
  * a browser makes for the release page. Debug builds never check on their own.
  *
  * On Stable, a new version also installs by itself on Wi-Fi while no car is connected, without
- * Android asking, once Graphene Auto has installed itself before. Android allows that only to the app
+ * Android asking, once fair-auto has installed itself before. Android allows that only to the app
  * that installed the current version, so the first update from a browser download still asks.
  *
  * The APK is checked against the size and SHA-256 GitHub lists for it, and Android refuses an
@@ -97,13 +97,13 @@ object UpdateChecker {
     /** Newest first, pre-releases included. Ten covers any run of betas between two releases. */
     private const val ALL = "https://api.github.com/repos/YnosNava/fair-auto/releases?per_page=10"
 
-    /** Set when the driver tapped Install but first had to allow installs from Graphene Auto. */
+    /** Set when the driver tapped Install but first had to allow installs from fair-auto. */
     @Volatile private var installWhenAllowed = false
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /**
-     * Whether Graphene Auto checks on its own, and tells the driver what it finds on the phone and the
+     * Whether fair-auto checks on its own, and tells the driver what it finds on the phone and the
      * car screen. Off by default in this fork.
      */
     fun autoCheckEnabled(context: Context): Boolean = prefs(context).getBoolean(KEY_AUTO, false)
@@ -145,7 +145,7 @@ object UpdateChecker {
     private fun dueForCheck(context: Context) =
         !BuildConfig.DEBUG && autoCheckEnabled(context) && System.currentTimeMillis() - prefs(context).getLong(KEY_CHECKED_AT, 0) >= DAY_MS
 
-    /** Graphene Auto came to the front: check if a day has passed, and finish an install that waited on permission. */
+    /** fair-auto came to the front: check if a day has passed, and finish an install that waited on permission. */
     fun onAppOpened(context: Context) {
         val current = flow.value
         if (installWhenAllowed && current is State.Ready && context.packageManager.canRequestPackageInstalls()) {
@@ -153,7 +153,7 @@ object UpdateChecker {
             install(context)
             return
         }
-        // Opened for a car (plugged in, or wireless found it): installing now would close Graphene Auto
+        // Opened for a car (plugged in, or wireless found it): installing now would close fair-auto
         // just as it connects.
         val forCar = (context as? Activity)?.intent?.action in
             setOf(UsbManager.ACTION_USB_ACCESSORY_ATTACHED, WirelessAuto.ACTION_CAR_NEARBY)
@@ -218,9 +218,9 @@ object UpdateChecker {
                     key = "gearslip-update",
                     id = CarNotifications.nextId(),
                     packageName = app.packageName,
-                    appLabel = "Graphene Auto",
-                    title = "Graphene Auto ${release.version} is out",
-                    text = "Update in the Graphene Auto app or from GitHub",
+                    appLabel = "fair-auto",
+                    title = "fair-auto ${release.version} is out",
+                    text = "Update in the fair-auto app or from GitHub",
                     postedAt = System.currentTimeMillis(),
                     icon = runCatching { app.packageManager.getApplicationIcon(app.packageName).toBitmap(96, 96) }.getOrNull(),
                     reply = null,
@@ -239,7 +239,7 @@ object UpdateChecker {
         else -> savedRelease(app)
     }
 
-    /** Posts "Graphene Auto X is out"; tapping it opens the app, where the Home card has the button. */
+    /** Posts "fair-auto X is out"; tapping it opens the app, where the Home card has the button. */
     private fun notify(context: Context, release: Release): Boolean {
         if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(
@@ -252,7 +252,7 @@ object UpdateChecker {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
-            .setContentTitle("Graphene Auto ${release.version} is out")
+            .setContentTitle("fair-auto ${release.version} is out")
             .setContentText("Tap to update.")
             .setContentIntent(open)
             .setAutoCancel(true)
@@ -293,7 +293,7 @@ object UpdateChecker {
 
     /**
      * Downloads and installs [release] without asking, when everything allows it: Stable, the
-     * switch on, Wi-Fi, no car, and Android already letting Graphene Auto install. Returns false when it
+     * switch on, Wi-Fi, no car, and Android already letting fair-auto install. Returns false when it
      * didn't start, so the caller tells the driver the usual way.
      */
     private fun installQuietly(app: Context, release: Release): Boolean {
@@ -340,13 +340,13 @@ object UpdateChecker {
 
     /**
      * Hands the downloaded APK to Android's installer. The first time, Android wants the driver to
-     * allow installs from Graphene Auto; that opens its settings page, and the install carries on when
+     * allow installs from fair-auto; that opens its settings page, and the install carries on when
      * they come back. A [quiet] install never opens anything: if Android wants a confirmation, it
      * falls back to the card and the notification.
      */
     fun install(context: Context, quiet: Boolean = false) {
         val ready = flow.value as? State.Ready ?: return
-        // Installing closes Graphene Auto, which would drop the car screen mid-drive.
+        // Installing closes fair-auto, which would drop the car screen mid-drive.
         if (carConnected) return
         val pm = context.packageManager
         if (!pm.canRequestPackageInstalls()) {
@@ -368,7 +368,7 @@ object UpdateChecker {
     }
 
     /**
-     * Writes the APK into an install session. Android skips its prompt when Graphene Auto installed the
+     * Writes the APK into an install session. Android skips its prompt when fair-auto installed the
      * version being replaced; otherwise [onInstallStatus] gets a screen to show for the driver.
      */
     private fun commit(app: Context, ready: State.Ready, quiet: Boolean) {
@@ -396,7 +396,7 @@ object UpdateChecker {
         GearslipLog.i("update: handed ${ready.release.version} to Android's installer")
     }
 
-    /** What the installer said about a session; on success Graphene Auto is replaced and this never runs. */
+    /** What the installer said about a session; on success fair-auto is replaced and this never runs. */
     internal fun onInstallStatus(context: Context, intent: Intent) {
         val app = context.applicationContext
         val quiet = intent.getBooleanExtra(EXTRA_QUIET, false)

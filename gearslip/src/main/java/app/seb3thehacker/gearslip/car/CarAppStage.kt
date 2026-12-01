@@ -54,7 +54,7 @@ import app.seb3thehacker.gearslip.host.CarAppConnection
  * The surface is a plain SurfaceView. Because the whole car UI is a Presentation on a
  * VirtualDisplay wired to the encoder, a SurfaceView here is composited by SurfaceFlinger into
  * that display like any other layer - so the app's map reaches the head unit down the existing
- * H.264 pipe without Graphene Auto ever touching a pixel of it.
+ * H.264 pipe without fair-auto ever touching a pixel of it.
  */
 @Composable
 fun CarAppStage(

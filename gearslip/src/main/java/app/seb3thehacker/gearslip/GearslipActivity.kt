@@ -120,7 +120,7 @@ class GearslipActivity : ComponentActivity(), Projection {
     /** Android's one-time "Allow" for a car to connect by itself; see [WirelessAuto]. */
     private var approvingCar: String? = null
 
-    /** Whether the phone showed Graphene Auto when the car's intent arrived; see [stepAside]. */
+    /** Whether the phone showed fair-auto when the car's intent arrived; see [stepAside]. */
     private var shownOnPhone = false
     private var stepAsideOnVideo = false
     private val carApproval = registerForActivityResult(
@@ -132,7 +132,7 @@ class GearslipActivity : ComponentActivity(), Projection {
         else app.seb3thehacker.gearslip.wireless.WirelessAuto.declined(this, address)
     }
 
-    /** Setting Graphene Auto as the phone's caller ID and spam app - what lets it decline a ringing call. */
+    /** Setting fair-auto as the phone's caller ID and spam app - what lets it decline a ringing call. */
     private val callScreeningRole = registerForActivityResult(StartActivityForResult()) { result ->
         if (result.resultCode != RESULT_OK) GearslipLog.w("calls: call screening role declined")
     }
@@ -148,7 +148,7 @@ class GearslipActivity : ComponentActivity(), Projection {
 
         GearslipLog.init(this)
         GearslipLog.installCrashHandler()
-        GearslipLog.i("Graphene Auto ready")
+        GearslipLog.i("fair-auto ready")
         app.seb3thehacker.gearslip.wireless.WirelessLink.onConnected = { socket ->
             runOnUiThread { startWireless(socket) }
         }
@@ -160,7 +160,7 @@ class GearslipActivity : ComponentActivity(), Projection {
             }
         }
         CarSettings.init(this)
-        // Before any car connects: CarServices only starts once the car shows Graphene Auto's screen,
+        // Before any car connects: CarServices only starts once the car shows fair-auto's screen,
         // and a car that waits to know the phone before it shows it would never hear (issue #43).
         app.seb3thehacker.gearslip.car.CarBluetooth.init(this)
         app.seb3thehacker.gearslip.browser.BrowserSettings.init(this)
@@ -263,7 +263,7 @@ class GearslipActivity : ComponentActivity(), Projection {
         GearslipLog.flush()
     }
 
-    /** Launches the system dialog that offers Graphene Auto the call-screening role, if it isn't held already. */
+    /** Launches the system dialog that offers fair-auto the call-screening role, if it isn't held already. */
     private fun requestCallScreeningRole() {
         val roleManager = getSystemService(android.app.role.RoleManager::class.java)
         if (roleManager == null || !roleManager.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_SCREENING)) {
@@ -328,7 +328,7 @@ class GearslipActivity : ComponentActivity(), Projection {
         val point = PhoneMirror.mapToPhone(this, x, y)
         if (point == null) {
             // The letterbox bars belong to no window, which makes them a safe way back: a tap
-            // on the padding leaves the mirror and returns the car to Graphene Auto's own UI.
+            // on the padding leaves the mirror and returns the car to fair-auto's own UI.
             if (action == MotionEvent.ACTION_UP) PhoneMirror.requestStop()
             return
         }
@@ -352,7 +352,7 @@ class GearslipActivity : ComponentActivity(), Projection {
         // Switched off in Settings: the system shouldn't route the car here at all, but if it
         // does, leave the accessory alone.
         if (!AppSettings.gearslipEnabled(this)) {
-            GearslipLog.i("accessory attached, but Graphene Auto is switched off - not connecting")
+            GearslipLog.i("accessory attached, but fair-auto is switched off - not connecting")
             return
         }
         val accessory = intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY, UsbAccessory::class.java)
@@ -370,7 +370,7 @@ class GearslipActivity : ComponentActivity(), Projection {
     private fun connectToNearbyCar(address: String?) {
         if (address == null) return
         if (!AppSettings.gearslipEnabled(this)) {
-            GearslipLog.i("auto-connect: Graphene Auto is switched off - not connecting")
+            GearslipLog.i("auto-connect: fair-auto is switched off - not connecting")
             return
         }
         if (descriptor != null) {
@@ -378,7 +378,7 @@ class GearslipActivity : ComponentActivity(), Projection {
             return
         }
         // Only a session that's still running counts. One the car ended (a ByeBye, a dropped
-        // network) leaves its runner behind, since only Graphene Auto ending a session clears it, and
+        // network) leaves its runner behind, since only fair-auto ending a session clears it, and
         // that used to make every later auto-connect quietly do nothing.
         if (worker?.isAlive == true || app.seb3thehacker.gearslip.wireless.WirelessLink.busy) {
             GearslipLog.i("auto-connect: a session is already running")
@@ -413,7 +413,7 @@ class GearslipActivity : ComponentActivity(), Projection {
         val pfd = manager.openAccessory(accessory)
         if (pfd == null) {
             GearslipLog.e("openAccessory returned null - the session was claimed by someone else")
-            SessionStatus.failed("Accessory unavailable", "Another app claimed the USB accessory before Graphene Auto could open it.")
+            SessionStatus.failed("Accessory unavailable", "Another app claimed the USB accessory before fair-auto could open it.")
             return
         }
         descriptor = pfd
@@ -435,7 +435,7 @@ class GearslipActivity : ComponentActivity(), Projection {
     private fun startWireless(socket: java.net.Socket) {
         closeAccessory(stopWireless = false)
         if (!AppSettings.gearslipEnabled(this)) {
-            GearslipLog.i("wireless: Graphene Auto is switched off - not connecting")
+            GearslipLog.i("wireless: fair-auto is switched off - not connecting")
             runCatching { socket.close() }
             return
         }
@@ -495,15 +495,15 @@ class GearslipActivity : ComponentActivity(), Projection {
     // --- Projection ---------------------------------------------------------------------
 
     /**
-     * The car opens Graphene Auto on the phone, since Android hands a USB car only to an activity and
+     * The car opens fair-auto on the phone, since Android hands a USB car only to an activity and
      * auto-connect has to start one too. Once the car's screen is up, go back to whatever the
      * phone showed, as Home would; the session carries on as it does with the phone locked. A
-     * question for the driver keeps Graphene Auto in front, and so does the phone already showing it.
+     * question for the driver keeps fair-auto in front, and so does the phone already showing it.
      */
     private fun stepAside() {
         stepAsideOnVideo = false
         if (offerBluetooth.value || micBlockedNotice.value || approvingCar != null) return
-        GearslipLog.i("the car's screen is up - moving Graphene Auto off the phone's screen")
+        GearslipLog.i("the car's screen is up - moving fair-auto off the phone's screen")
         moveTaskToBack(true)
     }
 
@@ -516,7 +516,7 @@ class GearslipActivity : ComponentActivity(), Projection {
             CarEnvironment.setDisplay(width, height, densityDpi)
             CarEnvironment.start(this)
             showCarUi()
-            // Asked while Graphene Auto is still in front: launched from the background, the
+            // Asked while fair-auto is still in front: launched from the background, the
             // capture dialog never showed and the drive stayed silent. Step aside once it's answered.
             if (CarSettings.pipeAudio.value) CarAudio.request()
             if (stepAsideOnVideo && CarAudio.capture.value != CarAudio.Capture.ASKING) stepAside()

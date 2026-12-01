@@ -39,7 +39,7 @@ object SessionReport {
         TLS("tls"),             // the secure link is up
         ACCEPTED("accepted"),   // the car accepted the certificate
         CHANNELS("channels"),   // the car listed its channels and said who it is
-        VIDEO("video"),         // the car's screen is set up for Graphene Auto
+        VIDEO("video"),         // the car's screen is set up for fair-auto
         STREAMING("streaming"), // video frames are reaching the car
     }
 

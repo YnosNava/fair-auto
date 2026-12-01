@@ -7,7 +7,7 @@ import app.seb3thehacker.gearslip.car.ClusterScreen
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * Graphene Auto's picture on the car's instrument-cluster screen: a second video sink, for a car that
+ * fair-auto's picture on the car's instrument-cluster screen: a second video sink, for a car that
  * offers one, showing the turn card ([ClusterScreen]). The same exchange as the main screen's,
  * on its own channel, with its own encoder and its own private display:
  *
@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
  *
  * No touch: a cluster has none. Experimental, behind [car.CarSettings.clusterVideoEnabled].
  *
- * Graphene Auto holds the cluster only while there's a route, as the card has nothing else to show.
+ * fair-auto holds the cluster only while there's a route, as the card has nothing else to show.
  * Otherwise the car keeps its own picture there: an Audi's virtual cockpit went black instead of
  * showing its map (issue #56). [watchRoute] asks for the screen when a route starts and hands it
  * back once there has been none for [NO_ROUTE_MS].
@@ -37,9 +37,9 @@ internal class ClusterVideo(
     @Volatile private var started = false
     /** Configured and ready for focus requests. */
     @Volatile private var ready = false
-    /** The car shows Graphene Auto's picture now; frames aren't sent while it shows its own. */
+    /** The car shows fair-auto's picture now; frames aren't sent while it shows its own. */
     @Volatile private var projected = false
-    /** Graphene Auto has asked for the screen and not handed it back since. */
+    /** fair-auto has asked for the screen and not handed it back since. */
     private var wanted = false
     private var noRouteSince = 0L
     @Volatile private var running = true

@@ -287,15 +287,15 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
 
     /**
      * The car connected now switches Bluetooth music off while Android Auto runs, so its music
-     * goes through Graphene Auto whatever [pipeAudio] says. Learned by [BluetoothAudioCheck] and
+     * goes through fair-auto whatever [pipeAudio] says. Learned by [BluetoothAudioCheck] and
      * remembered per car: a Skoda, a VW, an Audi and a Bolt all did this.
      */
     val thisCarPipes: StateFlow<Boolean> = thisCarPipesFlow
 
-    /** Whether music goes through Graphene Auto in this car: the driver's choice, or what the car needs. */
+    /** Whether music goes through fair-auto in this car: the driver's choice, or what the car needs. */
     val pipesNow: Boolean get() = pipeAudioFlow.value || thisCarPipesFlow.value
 
-    /** A car connected: whether it's one that needs music through Graphene Auto. Null for none known. */
+    /** A car connected: whether it's one that needs music through fair-auto. Null for none known. */
     fun carConnected(carAddress: String?) {
         thisCarPipesFlow.value = carAddress != null && carKey(carAddress) in audioCars()
     }
@@ -304,7 +304,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         thisCarPipesFlow.value = false
     }
 
-    /** This car turned Bluetooth music off: from now on its music goes through Graphene Auto. */
+    /** This car turned Bluetooth music off: from now on its music goes through fair-auto. */
     fun rememberAudioCar(carAddress: String) {
         AppSettings.putString(app, KEY_AUDIO_CARS, (audioCars() + carKey(carAddress)).distinct().joinToString(","))
         thisCarPipesFlow.value = true
@@ -318,7 +318,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         java.security.MessageDigest.getInstance("SHA-256").digest(address.uppercase().toByteArray())
             .take(8).joinToString("") { "%02x".format(it) }
 
-    /** Graphene Auto reads the map app's turns aloud on the car's directions channel; see DirectionsVoice. */
+    /** fair-auto reads the map app's turns aloud on the car's directions channel; see DirectionsVoice. */
     val speakDirections: StateFlow<Boolean> = speakDirectionsFlow
 
     /** The turns go out on the music channel instead, for cars the directions channel upsets. */
@@ -349,7 +349,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
      */
     val experimentalFeaturesEnabled: StateFlow<Boolean> = experimentalFeaturesFlow
 
-    /** Listen with the phone's own speech service instead of Graphene Auto's on-device model. */
+    /** Listen with the phone's own speech service instead of fair-auto's on-device model. */
     val systemSpeech: StateFlow<Boolean> = systemSpeechFlow
 
     /**
@@ -367,7 +367,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     val adaptiveVideoEnabled: StateFlow<Boolean> = adaptiveVideoFlow
 
     /**
-     * Graphene Auto's turn card on a car's instrument-cluster screen, for a car that offers one as a
+     * fair-auto's turn card on a car's instrument-cluster screen, for a car that offers one as a
      * second video sink. Applies only while [experimentalFeaturesEnabled] is on too, and from the
      * next connection; untested in a car so far.
      */
@@ -531,7 +531,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     fun setPipeAudio(on: Boolean) {
         // Saved even when unchanged, so picking the default still counts as a choice.
         AppSettings.putString(app, KEY_PIPE_AUDIO, on.toString())
-        // Choosing Bluetooth by hand overrules what Graphene Auto learned about each car.
+        // Choosing Bluetooth by hand overrules what fair-auto learned about each car.
         if (!on) {
             AppSettings.putString(app, KEY_AUDIO_CARS, "")
             thisCarPipesFlow.value = false

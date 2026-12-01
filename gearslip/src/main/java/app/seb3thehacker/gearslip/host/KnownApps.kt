@@ -5,11 +5,11 @@ import android.content.pm.PackageManager
 import java.security.MessageDigest
 
 /**
- * Apps that have been run through Graphene Auto from start to finish and behave. The launcher marks
+ * Apps that have been run through fair-auto from start to finish and behave. The launcher marks
  * them so a driver can pick something that works without finding out at the wheel.
  *
  * An app belongs here only after a real session: the app starts, draws, takes touches and
- * answers its buttons. Apps that connect but show no library, or refuse Graphene Auto as a host, stay
+ * answers its buttons. Apps that connect but show no library, or refuse fair-auto as a host, stay
  * off the list.
  */
 object KnownApps {
@@ -30,29 +30,29 @@ object KnownApps {
     fun works(packageName: String): Boolean = packageName in working
 
     /**
-     * Apps whose media player works through Graphene Auto's own player even though their car screen
+     * Apps whose media player works through fair-auto's own player even though their car screen
      * doesn't. Only the player tile gets the check, not the "· Browse" one.
      */
     private val workingPlayer = setOf(
-        "com.spotify.music", // Spotify: play, browse, seek through Graphene Auto's player
+        "com.spotify.music", // Spotify: play, browse, seek through fair-auto's player
     )
 
     fun playerWorks(packageName: String): Boolean = packageName in workingPlayer
 
     /**
-     * Apps whose car screen refuses Graphene Auto. When the app also has a player tile the launcher
+     * Apps whose car screen refuses fair-auto. When the app also has a player tile the launcher
      * drops the dead "· Browse" tile entirely rather than show it; otherwise that tile gets a red X.
      * Car library 1.9 and later accepts only Google's host on a phone.
      */
     private val brokenScreen = setOf(
-        "com.spotify.music", // Spotify 9.1.86 and later: car library 1.9 rejects Graphene Auto
-        "com.maxrave.simpmusic", // SimpMusic: ships car library 1.9.0-alpha03, rejects Graphene Auto
+        "com.spotify.music", // Spotify 9.1.86 and later: car library 1.9 rejects fair-auto
+        "com.maxrave.simpmusic", // SimpMusic: ships car library 1.9.0-alpha03, rejects fair-auto
     )
 
     fun screenBroken(packageName: String): Boolean = packageName in brokenScreen
 
     /**
-     * Google's own car apps, which never give Graphene Auto a usable screen. They used to be left off
+     * Google's own car apps, which never give fair-auto a usable screen. They used to be left off
      * the launcher, which looked like a bug to anyone who had them; now they're listed like any
      * other broken app, starting unticked (see [startsHidden]).
      */
@@ -65,7 +65,7 @@ object KnownApps {
     /** Shown on the launcher with a red X, and unticked to start with. */
     private val broken = google + setOf(
         "com.google.android.apps.messaging", // Google Messages
-        "com.waze",                          // Waze: the official app refuses Graphene Auto; the Morphe-patched one works (see patched())
+        "com.waze",                          // Waze: the official app refuses fair-auto; the Morphe-patched one works (see patched())
         "com.generalmagic.magicearth",       // Magic Earth: never gets past connecting
     )
 
@@ -74,7 +74,7 @@ object KnownApps {
 
     /**
      * Whether a tile starts unticked in the phone's list of apps to show, so the drawer opens
-     * with only what works. Graphene Auto's own Messages screen works for any messenger, so a broken
+     * with only what works. fair-auto's own Messages screen works for any messenger, so a broken
      * app's messaging tile still shows, except Google Maps', which has no messages worth reading.
      */
     fun startsHidden(context: Context, packageName: String, messaging: Boolean): Boolean =
@@ -86,7 +86,7 @@ object KnownApps {
 
     /**
      * The certificate each broken app's own publisher signs it with. A copy signed with another
-     * key has been patched to accept Graphene Auto, like Waze with the waze-gearslip Morphe patch, and
+     * key has been patched to accept fair-auto, like Waze with the waze-gearslip Morphe patch, and
      * works.
      */
     private val officialSigners = mapOf(
@@ -111,7 +111,7 @@ object KnownApps {
      * call working. Wins over [works] and [playerWorks] for the badge.
      */
     private val partial = setOf(
-        "com.spotify.music",        // Spotify: plays through Graphene Auto's player, but the app has to be opened on the phone first
+        "com.spotify.music",        // Spotify: plays through fair-auto's player, but the app has to be opened on the phone first
         "deezer.android.app",       // Deezer: the same - it has to be opened on the phone first
     )
 

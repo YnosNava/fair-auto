@@ -70,7 +70,7 @@ import app.seb3thehacker.gearslip.host.text
  * Draws the template an app handed us, over the surface it is drawing its map into.
  *
  * A templated app never draws its own chrome: it describes a screen in the Car App Library's
- * model types and every host renders those to suit its own screen. This is Graphene Auto's
+ * model types and every host renders those to suit its own screen. This is fair-auto's
  * rendering. It is deliberately laid out for a wide, short car display - controls to the
  * right where a hand reaches from the driver's seat, information to the left.
  *
@@ -93,7 +93,7 @@ fun TemplateChrome(template: Template?, modifier: Modifier = Modifier) {
 }
 
 /**
- * How much of the surface Graphene Auto's chrome covers, so the app can keep what matters clear of
+ * How much of the surface fair-auto's chrome covers, so the app can keep what matters clear of
  * it. Expressed as the visible rectangle within a [width] x [height] surface.
  *
  * Navigation's cards are measured where they land ([measured], from [ChromeCover]); an app
@@ -416,7 +416,7 @@ private fun JunctionImage(icon: CarIcon, modifier: Modifier = Modifier) {
 
 /**
  * The trip along the bottom of the card: time left, coloured as the app colours it (by traffic,
- * in Vela), then the arrival and the distance, each with what it is under it. Graphene Auto's stop
+ * in Vela), then the arrival and the distance, each with what it is under it. fair-auto's stop
  * button sits at the end unless the app shows its own ([hasStop]). It ends navigation the way
  * going Home does: the connection stays up and the app decides its own next screen.
  */

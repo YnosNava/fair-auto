@@ -110,7 +110,7 @@ class ScreenProjector(private val context: Context) {
     }
 
     /**
-     * [context] in the language the driver picked for Graphene Auto, when it differs from the phone's
+     * [context] in the language the driver picked for fair-auto, when it differs from the phone's
      * (issue #80). Android builds a virtual display's context from the system locale and leaves
      * the per-app one out, so the car screen stayed in the phone's language.
      */

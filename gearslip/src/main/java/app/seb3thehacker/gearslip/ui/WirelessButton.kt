@@ -51,7 +51,7 @@ private val WIRELESS_PERMISSIONS = buildList {
 }.toTypedArray()
 
 /**
- * Wireless Android Auto, in Home's status card: pick the paired car, and Graphene Auto connects to
+ * Wireless Android Auto, in Home's status card: pick the paired car, and fair-auto connects to
  * it over Bluetooth and Wi-Fi.
  */
 @Composable
@@ -120,7 +120,7 @@ internal fun WirelessButton() {
                                 .clickable {
                                     devices = null
                                     WirelessLink.start(context, device)
-                                    // Next time this car connects, Graphene Auto does this by itself.
+                                    // Next time this car connects, fair-auto does this by itself.
                                     app.seb3thehacker.gearslip.wireless.WirelessAuto.connectedByHand(context, device)
                                 }
                                 .padding(vertical = 14.dp),

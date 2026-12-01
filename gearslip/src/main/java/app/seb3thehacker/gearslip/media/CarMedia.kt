@@ -46,7 +46,7 @@ class MediaEntry(
 )
 
 /**
- * [icon] is a drawable id inside the media app's own package, not Graphene Auto's; 0 for none.
+ * [icon] is a drawable id inside the media app's own package, not fair-auto's; 0 for none.
  * [hasOutline] says the app also has an outline of the same icon (ic_heart beside ic_heart_outline).
  */
 class CustomAction(
@@ -106,7 +106,7 @@ class NowPlaying(
         words.any { a.id.contains(it, ignoreCase = true) || a.name.contains(it, ignoreCase = true) }
     }
 
-    /** The app says it takes searches. Spotify says so and then ignores Graphene Auto's, so [CarMedia.search] checks. */
+    /** The app says it takes searches. Spotify says so and then ignores fair-auto's, so [CarMedia.search] checks. */
     val canSearch get() = (actions and PlaybackState.ACTION_PLAY_FROM_SEARCH) != 0L
 
     /** Thumbs-down buttons say "like" too ("Dislike"), so those are skipped. */
@@ -187,7 +187,7 @@ class CarMedia(private val context: Context) {
     private var connecting: MediaApp? = null
     private var openedAfterError = false
 
-    /** The music app Graphene Auto is attached to, for the assistant to name; null when there's none. */
+    /** The music app fair-auto is attached to, for the assistant to name; null when there's none. */
     val appLabel: String? get() = connecting?.label?.takeIf { controller != null }
 
     /** Called once an app is connected and can be played, library or not. */
@@ -455,14 +455,14 @@ class CarMedia(private val context: Context) {
         checkSearch()
     }
 
-    /** The package of the app Graphene Auto controls now, or null. */
+    /** The package of the app fair-auto controls now, or null. */
     val packageName: String? get() = controller?.packageName
 
     private var appResources: Pair<String, android.content.res.Resources?>? = null
 
     /**
      * AntennaPod takes a Next chapter command whenever it's playing, but offers the button only
-     * when the driver turns it on in its notification settings. Graphene Auto offers it either way,
+     * when the driver turns it on in its notification settings. fair-auto offers it either way,
      * with AntennaPod's own icon; on an episode without chapters it does nothing.
      */
     private fun withNextChapter(actions: List<CustomAction>): List<CustomAction> {
@@ -616,7 +616,7 @@ class CarMedia(private val context: Context) {
 
     /**
      * Asks the app to find and play [query]: a song, artist, album or playlist. This goes through
-     * the app's playback session, so it works for apps that keep their library from Graphene Auto, and
+     * the app's playback session, so it works for apps that keep their library from fair-auto, and
      * the app stays in the background. Apps may still ignore it (Spotify only takes Google's), so
      * if nothing new plays within [SEARCH_WAIT_MS] the search is marked ignored.
      */
@@ -917,7 +917,7 @@ class CarMedia(private val context: Context) {
         const val PLAY_WAKE_MS = 1_000L
         /** Retries once the app has been opened: a cold start can take a few seconds to publish. */
         const val SESSION_RETRIES_LAUNCHED = 16
-        /** How long an app gets to start playing a search before Graphene Auto says it didn't. */
+        /** How long an app gets to start playing a search before fair-auto says it didn't. */
         const val SEARCH_WAIT_MS = 6_000L
         const val SEARCH_NOTICE_MS = 6_000L
         /** How apps name the empty version of an icon. */

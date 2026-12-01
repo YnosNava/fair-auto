@@ -3,7 +3,7 @@ package app.seb3thehacker.gearslip
 import app.seb3thehacker.gearslip.car.CarEnvironment
 
 /**
- * Which cars want the short service discovery request. Since 0.3.39 Graphene Auto sends what a real
+ * Which cars want the short service discovery request. Since 0.3.39 fair-auto sends what a real
  * phone does: its icon at three sizes and a session ID. A 2017 Hyundai on protocol 1.0 ignored
  * the request without them (issue #47), but a 2019 Fiat 500's Uconnect hangs up on it within a
  * second (issue #91). A car that hangs up after one kind is sent the other next time, remembered

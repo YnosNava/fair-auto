@@ -49,7 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 
-/** A free app that runs on Graphene Auto's car screen, and where to get it. */
+/** A free app that runs on fair-auto's car screen, and where to get it. */
 private class RecommendedApp(val name: String, val packageName: String, val url: String, @param:StringRes val about: Int)
 
 private val recommended = listOf(
@@ -113,7 +113,7 @@ internal val INSTALLED_GREEN = Color(0xFF43A047)
 
 /**
  * The apps by section, each with a GitHub button; tapping the rest of a row opens the app's page.
- * Installed ones say so in green. Installed apps that declare the Works with Graphene Auto flag come
+ * Installed ones say so in green. Installed apps that declare the Works with fair-auto flag come
  * first, under their own heading, unless the list already has them.
  */
 @Composable

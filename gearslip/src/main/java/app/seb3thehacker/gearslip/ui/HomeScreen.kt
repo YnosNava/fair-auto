@@ -153,7 +153,7 @@ private fun HomeHeader(onOpenSettings: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppMark(Modifier.padding(end = 12.dp))
             Text(
-                "Graphene Auto",
+                "fair-auto",
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -243,7 +243,7 @@ private fun BluetoothMissingCard() {
 /**
  * Asks for "Allow all the time" location, shown only while a car is connected (issue #99).
  * Without it, a car that connects with the phone locked leaves the car's map without GPS
- * until Graphene Auto is opened. Once granted, the location service starts at once.
+ * until fair-auto is opened. Once granted, the location service starts at once.
  */
 @Composable
 private fun BackgroundLocationCard() {
@@ -412,9 +412,9 @@ private fun StatusCard(status: SessionStatus.Snapshot) {
 }
 
 /**
- * True once the phone has charged over a cable for [NO_CAR_MS] while Graphene Auto sat idle. With
+ * True once the phone has charged over a cable for [NO_CAR_MS] while fair-auto sat idle. With
  * USB data blocked, by a charge-only cable or GrapheneOS's port setting, Android never tells
- * Graphene Auto a car is there, so charging with no car is the only sign there is. A wall charger
+ * fair-auto a car is there, so charging with no car is the only sign there is. A wall charger
  * looks the same, which is why the hint only asks the driver to check.
  */
 @Composable

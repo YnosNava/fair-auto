@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * phone is playing, and the car's audio channel, which is where it has to end up.
  *
  * Capture belongs to the car session, not to any one app. Android grants it through a consent
- * dialog that cannot be answered in advance or remembered, so Graphene Auto asks once, when a head unit
+ * dialog that cannot be answered in advance or remembered, so fair-auto asks once, when a head unit
  * first offers a sink to play through, and then holds that grant for as long as the car is
  * connected. Switching between media apps, or starting playback from the phone, costs nothing
  * further: the capture is by audio usage rather than by app, so whatever the phone plays as media
@@ -61,7 +61,7 @@ object CarAudio {
     /**
      * The car left and none came back: stop capturing, which ends the screen sharing Android
      * shows for it and gives the phone its speaker back. Nothing else stopped it once the drive
-     * was over; with a wireless dongle Graphene Auto's screen stays open, so it ran on (issue #43).
+     * was over; with a wireless dongle fair-auto's screen stays open, so it ran on (issue #43).
      */
     private val releaseWhenGone = Runnable {
         if (link != null || _capture.value == Capture.OFF) return@Runnable

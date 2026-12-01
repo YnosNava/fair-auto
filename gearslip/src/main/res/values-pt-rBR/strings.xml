@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="touch_relay_description">Permite que o Graphene Auto repita no celular os toques feitos na tela do carro durante o espelhamento. O Graphene Auto não lê o conteúdo da tela.</string>
+    <string name="touch_relay_description">Permite que o fair-auto repita no celular os toques feitos na tela do carro durante o espelhamento. O fair-auto não lê o conteúdo da tela.</string>
 
     <!-- Setup guide -->
     <string name="guide_usage_title">Ajude outros motoristas.</string>
     <string name="guide_safety_title">Dirija com segurança.</string>
-    <string name="guide_safety_body">O Graphene Auto não é oficial. Nenhuma montadora o criou ou verificou, e ele pode falhar sem aviso. Configure antes de sair e depois mantenha os olhos na estrada.</string>
+    <string name="guide_safety_body">O fair-auto não é oficial. Nenhuma montadora o criou ou verificou, e ele pode falhar sem aviso. Configure antes de sair e depois mantenha os olhos na estrada.</string>
     <string name="guide_mic_title">Microfone.</string>
-    <string name="guide_mic_body">O Graphene Auto usa o microfone para enviar sua música ao carro e para ouvir você quando pede algo ou responde a uma mensagem. O que você diz fica no celular.</string>
+    <string name="guide_mic_body">O fair-auto usa o microfone para enviar sua música ao carro e para ouvir você quando pede algo ou responde a uma mensagem. O que você diz fica no celular.</string>
     <string name="guide_location_title">Localização.</string>
     <string name="guide_location_body">O mapa do carro e as buscas por perto precisam dela. Sem ela, o painel não mostra o mapa.</string>
     <string name="guide_calendar_title">Agenda.</string>
-    <string name="guide_calendar_body">A tela do carro mostra seu próximo evento. O Graphene Auto só lê a sua agenda.</string>
+    <string name="guide_calendar_body">A tela do carro mostra seu próximo evento. O fair-auto só lê a sua agenda.</string>
     <string name="guide_calls_title">Chamadas e contatos.</string>
-    <string name="guide_calls_body">O carro mostra o nome de quem está ligando, e o app Telefone dele pode discar um número ou ligar para um contato seu. O Graphene Auto só os lê.</string>
+    <string name="guide_calls_body">O carro mostra o nome de quem está ligando, e o app Telefone dele pode discar um número ou ligar para um contato seu. O fair-auto só os lê.</string>
     <string name="guide_bluetooth_title">Bluetooth.</string>
-    <string name="guide_bluetooth_body">Na primeira vez que você conectar o cabo, o Graphene Auto oferece parear o celular com o carro, para que as chamadas saiam pelos alto-falantes dele.</string>
+    <string name="guide_bluetooth_body">Na primeira vez que você conectar o cabo, o fair-auto oferece parear o celular com o carro, para que as chamadas saiam pelos alto-falantes dele.</string>
     <string name="guide_notifications_title">Notificações.</string>
-    <string name="guide_notifications_body">Enquanto está conectado, o Graphene Auto mostra uma notificação com um botão para parar. Sem esta permissão, o Android a esconde.</string>
+    <string name="guide_notifications_body">Enquanto está conectado, o fair-auto mostra uma notificação com um botão para parar. Sem esta permissão, o Android a esconde.</string>
     <string name="guide_messages_title">Mensagens.</string>
-    <string name="guide_messages_body">O carro mostra suas mensagens, lê em voz alta e deixa você responder. Ative o Graphene Auto na lista que vai abrir.</string>
+    <string name="guide_messages_body">O carro mostra suas mensagens, lê em voz alta e deixa você responder. Ative o fair-auto na lista que vai abrir.</string>
     <string name="guide_android_auto_title">Desative o Android Auto.</string>
-    <string name="guide_android_auto_body">O Android Auto ainda está instalado e disputa com o Graphene Auto a conexão USB do carro. Desative ou desinstale na tela que vai abrir.</string>
-    <string name="guide_default_title">Escolha o Graphene Auto.</string>
-    <string name="guide_default_body">Se o celular perguntar qual app abrir quando você conectar ao carro, escolha o Graphene Auto e toque em Sempre.</string>
+    <string name="guide_android_auto_body">O Android Auto ainda está instalado e disputa com o fair-auto a conexão USB do carro. Desative ou desinstale na tela que vai abrir.</string>
+    <string name="guide_default_title">Escolha o fair-auto.</string>
+    <string name="guide_default_body">Se o celular perguntar qual app abrir quando você conectar ao carro, escolha o fair-auto e toque em Sempre.</string>
     <string name="guide_audio_title">Áudio do carro.</string>
     <string name="guide_audio_body">Escolha como a música chega ao carro. As chamadas vão pelo Bluetooth de qualquer forma.</string>
     <string name="guide_voice_title">Voz.</string>
     <string name="guide_voice_body">Peça rotas, música ou uma chamada por voz. O celular transforma a fala em texto sozinho, e nada do que você diz sai dele. São %1$d MB, baixados uma única vez. Use Wi-Fi se puder.</string>
     <string name="guide_audio_prompt_title">Sem pedido de áudio.</string>
-    <string name="guide_audio_prompt_body">Rode isto em um computador com a depuração USB ativada, e o Android confia seu áudio ao Graphene Auto de vez. Sem isso, você toca em Iniciar uma vez a cada viagem.</string>
+    <string name="guide_audio_prompt_body">Rode isto em um computador com a depuração USB ativada, e o Android confia seu áudio ao fair-auto de vez. Sem isso, você toca em Iniciar uma vez a cada viagem.</string>
     <string name="guide_readable_title">Notificações legíveis.</string>
-    <string name="guide_readable_body">Enquanto o áudio vai para o carro, o Android esconde o texto das notificações, como se você estivesse compartilhando a tela. Isto permite que o Graphene Auto as mostre durante a viagem e as esconda de novo depois.</string>
+    <string name="guide_readable_body">Enquanto o áudio vai para o carro, o Android esconde o texto das notificações, como se você estivesse compartilhando a tela. Isto permite que o fair-auto as mostre durante a viagem e as esconda de novo depois.</string>
     <string name="guide_answer_title">Atender chamadas.</string>
-    <string name="guide_answer_body">Defina o Graphene Auto como app de identificação de chamadas, e o carro poderá atender e recusar chamadas. Sem isso, as chamadas tocam mesmo assim, mas só o celular pode atendê-las.</string>
+    <string name="guide_answer_body">Defina o fair-auto como app de identificação de chamadas, e o carro poderá atender e recusar chamadas. Sem isso, as chamadas tocam mesmo assim, mas só o celular pode atendê-las.</string>
     <string name="guide_apps_title">Boa companhia.</string>
     <string name="guide_buttons_title">Seus botões.</string>
     <string name="guide_buttons_body">Escolha a aparência dos botões no carro. Mude quando quiser nas configurações do carro.</string>
@@ -47,8 +47,8 @@
     <string name="guide_audio_bluetooth">Bluetooth</string>
     <string name="guide_recommended">Recomendado</string>
     <string name="guide_audio_bluetooth_body">Nenhum pedido a cada viagem, e a voz do seu app de mapas chega ao carro.</string>
-    <string name="guide_audio_usb">Pelo Graphene Auto</string>
-    <string name="guide_audio_usb_body">Som mais limpo, sem atraso. A cada viagem, o Android pede para você compartilhar a tela, o que permite ao Graphene Auto enviar o som.</string>
+    <string name="guide_audio_usb">Pelo fair-auto</string>
+    <string name="guide_audio_usb_body">Som mais limpo, sem atraso. A cada viagem, o Android pede para você compartilhar a tela, o que permite ao fair-auto enviar o som.</string>
     <string name="guide_optional">OPCIONAL</string>
     <string name="guide_already_allowed">Já permitido.</string>
     <string name="guide_scroll_more">Role para ver mais  ↓</string>
@@ -60,7 +60,7 @@
     <string name="guide_back">Voltar</string>
 
     <!-- Usage notes -->
-    <string name="usage_intro">Ative isto, e o Graphene Auto envia uma nota curta quando você o abre e depois de cada viagem. &lt;b&gt;A nota não contém nome, conta nem localização. Um número aleatório conta seu celular uma única vez, e o servidor não guarda nenhum endereço IP.&lt;/b&gt; As notas mostram quais carros funcionam e onde os outros falham.</string>
+    <string name="usage_intro">Ative isto, e o fair-auto envia uma nota curta quando você o abre e depois de cada viagem. &lt;b&gt;A nota não contém nome, conta nem localização. Um número aleatório conta seu celular uma única vez, e o servidor não guarda nenhum endereço IP.&lt;/b&gt; As notas mostram quais carros funcionam e onde os outros falham.</string>
     <string name="usage_send">Enviar notas de uso</string>
     <string name="usage_also_share">Compartilhar também</string>
     <string name="usage_share_android">Versão e sistema Android</string>
@@ -74,14 +74,14 @@
     <string name="usage_example">Exemplo, não enviado: uma viagem adiciona isto a “sessions”</string>
     <string name="usage_no_server">Esta versão não tem servidor de estatísticas, então não envia nada</string>
     <string name="usage_debug_build">Versão de depuração: as notas ficam separadas e nunca entram nas estatísticas</string>
-    <string name="worked_title">O Graphene Auto funcionou no seu %1$s</string>
-    <string name="worked_title_unknown">O Graphene Auto funcionou no seu carro</string>
+    <string name="worked_title">O fair-auto funcionou no seu %1$s</string>
+    <string name="worked_title_unknown">O fair-auto funcionou no seu carro</string>
     <string name="worked_body">Compartilhar para o próximo motorista saber que funciona? Sem nome, conta ou localização.</string>
     <string name="worked_not_now">Agora não</string>
     <string name="worked_share">Compartilhar</string>
 
     <!-- Recommended apps -->
-    <string name="recommended_intro">Estes apps gratuitos rodam na tela do carro do Graphene Auto. Cada botão abre a página do app no GitHub.</string>
+    <string name="recommended_intro">Estes apps gratuitos rodam na tela do carro do fair-auto. Cada botão abre a página do app no GitHub.</string>
     <string name="recommended_title">Apps recomendados</string>
     <string name="back">Voltar</string>
     <string name="recommended_installed">Instalado</string>
@@ -99,16 +99,16 @@
     <string name="settings_title">Configurações</string>
     <string name="settings_whats_new">Novidades</string>
     <string name="settings_whats_new_sub">Leia as notas da versão %1$s no GitHub</string>
-    <string name="settings_support">Apoie o Graphene Auto</string>
-    <string name="settings_support_footer">O Graphene Auto é gratuito, sem anúncios e sem rastreamento. Seu apoio o mantém vivo.</string>
+    <string name="settings_support">Apoie o fair-auto</string>
+    <string name="settings_support_footer">O fair-auto é gratuito, sem anúncios e sem rastreamento. Seu apoio o mantém vivo.</string>
     <string name="settings_usage_notes">Notas de uso</string>
     <string name="settings_updates">Atualizações</string>
     <string name="settings_about">Sobre</string>
     <string name="settings_replay">Rever o guia de configuração</string>
     <string name="settings_replay_sub">Refazer os passos da primeira execução</string>
     <string name="settings_connection">Conexão</string>
-    <string name="settings_use_in_car">Usar o Graphene Auto no carro</string>
-    <string name="settings_use_in_car_on">O Graphene Auto responde quando você conecta a um carro</string>
+    <string name="settings_use_in_car">Usar o fair-auto no carro</string>
+    <string name="settings_use_in_car_on">O fair-auto responde quando você conecta a um carro</string>
     <string name="settings_use_in_car_off">Desativado: o Android Auto pode assumir a conexão</string>
     <string name="settings_apps">Apps</string>
     <string name="settings_certificate">Certificado</string>
@@ -173,7 +173,7 @@
     <string name="choice_open_home">Início</string>
     <string name="summary_player_left">Player à esquerda</string>
     <string name="summary_player_right">Player à direita</string>
-    <string name="summary_usb_audio">Áudio pelo Graphene Auto</string>
+    <string name="summary_usb_audio">Áudio pelo fair-auto</string>
     <string name="summary_bluetooth_audio">Áudio por Bluetooth</string>
     <string name="summary_directions_on">Instruções faladas ativadas</string>
     <string name="summary_directions_off">Instruções faladas desativadas</string>
@@ -217,7 +217,7 @@
     <string name="car_audio">Áudio do carro</string>
     <string name="car_audio_bt">Bluetooth (recomendado)</string>
     <string name="car_audio_bt_sub">Nenhum pedido a cada viagem, e a voz do seu app de mapas chega ao carro</string>
-    <string name="car_audio_usb_sub">Som mais limpo, sem atraso. A cada viagem, o Android pede para você compartilhar a tela, o que permite ao Graphene Auto enviar o som</string>
+    <string name="car_audio_usb_sub">Som mais limpo, sem atraso. A cada viagem, o Android pede para você compartilhar a tela, o que permite ao fair-auto enviar o som</string>
     <string name="car_audio_usb_footer">Rode o comando da Ajuda uma vez, e o Android para de perguntar.</string>
     <string name="car_audio_bt_footer">As chamadas vão pelo Bluetooth de qualquer forma.</string>
 
@@ -227,7 +227,7 @@
     <string name="screen_preview_size">Tamanho da prévia</string>
     <string name="screen_preview_note">O tamanho em que a prévia do carro é desenhada, como 1920x720.</string>
     <string name="screen_car_screen">Tela do carro</string>
-    <string name="screen_footer">O Graphene Auto usa o tamanho que o carro informa, a menos que você defina um.</string>
+    <string name="screen_footer">O fair-auto usa o tamanho que o carro informa, a menos que você defina um.</string>
     <string name="screen_size">Tamanho da tela</string>
     <string name="screen_from_car">Do carro</string>
     <string name="screen_crop">Cortar as bordas</string>
@@ -238,7 +238,7 @@
     <string name="screen_last_car">Último carro</string>
     <string name="screen_last_car_sub">O tamanho do último carro a que você se conectou</string>
     <string name="screen_this_screen">Esta tela</string>
-    <string name="screen_this_screen_sub">Preenche a tela deste aparelho, para uma central multimídia que roda o próprio Graphene Auto</string>
+    <string name="screen_this_screen_sub">Preenche a tela deste aparelho, para uma central multimídia que roda o próprio fair-auto</string>
     <string name="screen_custom">Personalizado</string>
     <string name="screen_enter_size">Digite um tamanho</string>
     <string name="screen_change_custom">Mudar o tamanho personalizado</string>
@@ -255,25 +255,25 @@
     <string name="help_full_list">Ver a lista completa</string>
     <string name="help_first_drive">Antes da primeira viagem</string>
     <string name="help_in_car">No carro</string>
-    <string name="help_usb_audio">Áudio pelo Graphene Auto</string>
+    <string name="help_usb_audio">Áudio pelo fair-auto</string>
 
     <string name="help_aa_off">Desative o Android Auto.</string>
-    <string name="help_aa_off_detail">Desative ou desinstale o app Android Auto, para que o carro converse com o Graphene Auto.</string>
+    <string name="help_aa_off_detail">Desative ou desinstale o app Android Auto, para que o carro converse com o fair-auto.</string>
     <string name="help_cert">Carregue um certificado.</string>
     <string name="help_cert_detail">Em Configurações, baixe o certificado aasdk, que a maioria dos carros aceita. Se o seu carro recusar, importe o seu.</string>
     <string name="help_mic">Permita o microfone.</string>
-    <string name="help_mic_detail">Sem ele, o Android não deixa um app passar música para o carro. O Graphene Auto só escuta quando você toca no microfone ou aperta o botão de voz no volante.</string>
+    <string name="help_mic_detail">Sem ele, o Android não deixa um app passar música para o carro. O fair-auto só escuta quando você toca no microfone ou aperta o botão de voz no volante.</string>
     <string name="help_plug_in">Conecte o cabo, ou conecte sem fio.</string>
-    <string name="help_plug_in_detail">O Graphene Auto abre sozinho quando o carro conecta. Para usar sem fio, pareie o celular com o carro primeiro e depois toque em Conectar sem fio no Início.</string>
+    <string name="help_plug_in_detail">O fair-auto abre sozinho quando o carro conecta. Para usar sem fio, pareie o celular com o carro primeiro e depois toque em Conectar sem fio no Início.</string>
     <string name="help_pair">Pareie por Bluetooth para as chamadas.</string>
-    <string name="help_pair_detail">As chamadas tocam pelo carro depois que o celular e o carro estão pareados. O Graphene Auto oferece o pareamento na primeira vez que você conecta o cabo.</string>
+    <string name="help_pair_detail">As chamadas tocam pelo carro depois que o celular e o carro estão pareados. O fair-auto oferece o pareamento na primeira vez que você conecta o cabo.</string>
     <string name="help_answer">Atenda chamadas pela tela do carro.</string>
-    <string name="help_answer_detail">Defina o Graphene Auto como app de identificação de chamadas e spam. Sem isso, as chamadas tocam mesmo assim, mas só o celular pode atendê-las.</string>
+    <string name="help_answer_detail">Defina o fair-auto como app de identificação de chamadas e spam. Sem isso, as chamadas tocam mesmo assim, mas só o celular pode atendê-las.</string>
     <string name="help_prompt">Acabe com o pedido de áudio a cada viagem.</string>
     <string name="help_prompt_detail">Conecte o celular a um computador com a depuração USB ativada e rode isto uma vez. Sem isso, você toca em Iniciar toda vez que sai.</string>
     <string name="help_readable">Mantenha as notificações legíveis.</string>
-    <string name="help_readable_detail">O Android esconde o texto das notificações enquanto compartilha áudio. Rode isto também, e o Graphene Auto libera o texto só enquanto a música vai para o carro.</string>
-    <string name="help_which_cars_body">A maioria dos carros aceita o certificado aasdk. A partir de 2020, mais ou menos, alguns carros adotaram verificações de segurança mais novas que o recusam, e nesses carros o Graphene Auto precisa de um certificado seu.</string>
+    <string name="help_readable_detail">O Android esconde o texto das notificações enquanto compartilha áudio. Rode isto também, e o fair-auto libera o texto só enquanto a música vai para o carro.</string>
+    <string name="help_which_cars_body">A maioria dos carros aceita o certificado aasdk. A partir de 2020, mais ou menos, alguns carros adotaram verificações de segurança mais novas que o recusam, e nesses carros o fair-auto precisa de um certificado seu.</string>
 
     <!-- Updates -->
     <string name="update_downloaded_ask">Baixado. O Android pergunta antes de instalar.</string>
@@ -288,11 +288,11 @@
     <string name="update_check_auto">Verificar automaticamente</string>
     <string name="update_once_a_day">Uma vez por dia</string>
 
-    <string name="update_unplug_first">Desconecte do carro para instalar. A instalação fecha o Graphene Auto.</string>
-    <string name="update_card_title">O Graphene Auto %1$s saiu</string>
+    <string name="update_unplug_first">Desconecte do carro para instalar. A instalação fecha o fair-auto.</string>
+    <string name="update_card_title">O fair-auto %1$s saiu</string>
     <string name="update_downloading">Baixando… %1$d%%</string>
     <string name="update_debug_manual">Versões de depuração só verificam quando você toca em Verificar agora</string>
-    <string name="update_checks_daily">O Graphene Auto verifica uma vez por dia</string>
+    <string name="update_checks_daily">O fair-auto verifica uma vez por dia</string>
     <string name="update_version_out">A versão %1$s saiu</string>
     <string name="update_version_ready">A versão %1$s está pronta para instalar</string>
     <string name="update_dialog_status">Versão %1$s. %2$s.</string>
@@ -309,11 +309,11 @@
     <string name="about_copy_address">Copiar endereço</string>
     <string name="close">Fechar</string>
     <string name="about_matrix">Entre no chat no Matrix</string>
-    <string name="about_matrix_sub">Converse com outros motoristas sobre carros, apps e o Graphene Auto</string>
-    <string name="about_translate">Ajude a traduzir o Graphene Auto</string>
+    <string name="about_matrix_sub">Converse com outros motoristas sobre carros, apps e o fair-auto</string>
+    <string name="about_translate">Ajude a traduzir o fair-auto</string>
     <string name="about_translate_sub">Corrija ou adicione seu idioma no Weblate. Algumas traduções começaram como traduções automáticas.</string>
     <string name="about_source">Código-fonte</string>
-    <string name="about_source_sub">Leia ou altere o código do Graphene Auto sob a AGPL</string>
+    <string name="about_source_sub">Leia ou altere o código do fair-auto sob a AGPL</string>
     <string name="about_voice_credits">Créditos de voz</string>
 
     <string name="about_no_wallet">Nenhum app de carteira Monero encontrado. Copie o endereço.</string>
@@ -330,11 +330,11 @@
     <string name="certsetup_skip">Pular a configuração da conexão com o carro</string>
 
     <string name="certsetup_loaded">Os carros só aceitam certificados emitidos pelo Google, e você tem um carregado.</string>
-    <string name="certsetup_choose">Os carros só aceitam certificados emitidos pelo Google. O Graphene Auto não inclui nenhum, então escolha de onde vem o seu.</string>
+    <string name="certsetup_choose">Os carros só aceitam certificados emitidos pelo Google. O fair-auto não inclui nenhum, então escolha de onde vem o seu.</string>
     <string name="certsetup_aasdk_sub">O projeto de código aberto aasdk publica este certificado em github.com/opencardev/aasdk. A maioria dos carros aceita. Alguns de 2020 em diante recusam, e aí você precisa importar o seu.</string>
 
     <!-- Storage -->
-    <string name="storage_title">Armazenamento do Graphene Auto</string>
+    <string name="storage_title">Armazenamento do fair-auto</string>
     <string name="storage_measuring">Medindo…</string>
     <string name="storage_lyrics">Letras</string>
     <string name="storage_clear">Limpar</string>
@@ -342,9 +342,9 @@
     <string name="storage_remove">Remover</string>
     <string name="storage_logs">Logs antigos</string>
     <string name="storage_other">Outros arquivos temporários</string>
-    <string name="storage_delete_all">Apagar todos os dados do Graphene Auto</string>
+    <string name="storage_delete_all">Apagar todos os dados do fair-auto</string>
 
-    <string name="storage_total">Os dados do Graphene Auto ocupam %1$s do armazenamento do celular.</string>
+    <string name="storage_total">Os dados do fair-auto ocupam %1$s do armazenamento do celular.</string>
     <plurals name="storage_lyrics_detail">
         <item quantity="one">%1$d música · %2$s. Letras apagadas são baixadas de novo quando você as abre.</item>
         <item quantity="many">%1$d músicas · %2$s. Letras apagadas são baixadas de novo quando você as abre.</item>
@@ -352,8 +352,8 @@
     </plurals>
     <string name="storage_voice_detail">%1$s. Os comandos de voz precisam deles; baixe de novo em Configurações.</string>
     <string name="storage_logs_detail">%1$s. Logs de execuções anteriores; o log desta execução fica.</string>
-    <string name="storage_other_detail">%1$s. Atualizações baixadas e outros arquivos que o Graphene Auto pode recriar.</string>
-    <string name="storage_delete_armed">Toque em Apagar de novo para apagar configurações, certificados, modelos de voz e logs. O Graphene Auto fecha e começa da configuração na próxima vez.</string>
+    <string name="storage_other_detail">%1$s. Atualizações baixadas e outros arquivos que o fair-auto pode recriar.</string>
+    <string name="storage_delete_armed">Toque em Apagar de novo para apagar configurações, certificados, modelos de voz e logs. O fair-auto fecha e começa da configuração na próxima vez.</string>
     <string name="storage_delete_sub">Configurações, certificados, modelos de voz, letras e logs.</string>
     <string name="storage_delete">Apagar</string>
     <string name="storage_delete_ellipsis">Apagar…</string>
@@ -364,10 +364,10 @@
     <string name="donate_bmac">Me pague um café</string>
     <string name="donate_card">Doar uma vez com cartão</string>
 
-    <string name="donate_body">O Graphene Auto é gratuito, sem anúncios e sem rastreamento. Se ele te leva para a estrada, seu apoio o mantém vivo.</string>
+    <string name="donate_body">O fair-auto é gratuito, sem anúncios e sem rastreamento. Se ele te leva para a estrada, seu apoio o mantém vivo.</string>
 
     <!-- Wireless -->
-    <string name="wireless_needs_permission">O Graphene Auto precisa de acesso ao Bluetooth e ao Wi-Fi próximo para isso.</string>
+    <string name="wireless_needs_permission">O fair-auto precisa de acesso ao Bluetooth e ao Wi-Fi próximo para isso.</string>
     <string name="wireless_enable_permission">Ativar a permissão Dispositivos por perto</string>
     <string name="wireless_connect">Conectar sem fio</string>
     <string name="wireless_which_car">Qual carro?</string>
@@ -408,9 +408,9 @@
     <string name="audio_mic_title">O áudio do carro precisa da permissão do microfone</string>
     <string name="audio_open_settings">Abrir configurações do app</string>
 
-    <string name="audio_bt_body">O Android trata a música que o Graphene Auto envia ao carro como um compartilhamento de tela, então pergunta a cada viagem, por cabo ou sem fio. Por Bluetooth ele nunca pergunta. Você pode mudar isso depois em Configurações.</string>
-    <string name="audio_keep_usb">Ou mantenha o som pelo Graphene Auto e acabe com a pergunta de vez: conecte o celular a um computador com a depuração USB ativada e rode isto uma vez.</string>
-    <string name="audio_mic_body">O Android só deixa um app enviar o som de outros apps para o carro se ele tiver a permissão do microfone. Ela está desativada para o Graphene Auto, então a música toca no celular. Ative em Permissões, depois Microfone.</string>
+    <string name="audio_bt_body">O Android trata a música que o fair-auto envia ao carro como um compartilhamento de tela, então pergunta a cada viagem, por cabo ou sem fio. Por Bluetooth ele nunca pergunta. Você pode mudar isso depois em Configurações.</string>
+    <string name="audio_keep_usb">Ou mantenha o som pelo fair-auto e acabe com a pergunta de vez: conecte o celular a um computador com a depuração USB ativada e rode isto uma vez.</string>
+    <string name="audio_mic_body">O Android só deixa um app enviar o som de outros apps para o carro se ele tiver a permissão do microfone. Ela está desativada para o fair-auto, então a música toca no celular. Ative em Permissões, depois Microfone.</string>
 
     <!-- Phone keyboard -->
     <string name="typing_close">Fechar o teclado do carro</string>
@@ -447,9 +447,9 @@
     <string name="carset_save_vehicle">Salvar para este veículo</string>
     <string name="carset_no_profile">Nenhum perfil de veículo correspondente</string>
 
-    <string name="carset_audio_note">Pelo Graphene Auto envia o som do celular pela conexão com o carro, por cabo ou sem fio. O Android pede para compartilhar a tela a cada viagem, e alguns apps bloqueiam isso. O Bluetooth toca como o celular tocaria normalmente, e o Android nunca pergunta.</string>
-    <string name="carset_directions_note">O Graphene Auto lê cada curva em voz alta pelos alto-falantes do carro, e a música abaixa enquanto ele fala. Desative se a voz do seu app de mapas já toca no carro.</string>
-    <string name="carset_phone_speech_note">Escuta pelo serviço de voz do próprio celular em vez do Graphene Auto. Na maioria dos celulares é o do Google, que pode enviar sua voz ao Google. O GrapheneOS não tem um, então o Graphene Auto continua usando o seu.</string>
+    <string name="carset_audio_note">Pelo fair-auto envia o som do celular pela conexão com o carro, por cabo ou sem fio. O Android pede para compartilhar a tela a cada viagem, e alguns apps bloqueiam isso. O Bluetooth toca como o celular tocaria normalmente, e o Android nunca pergunta.</string>
+    <string name="carset_directions_note">O fair-auto lê cada curva em voz alta pelos alto-falantes do carro, e a música abaixa enquanto ele fala. Desative se a voz do seu app de mapas já toca no carro.</string>
+    <string name="carset_phone_speech_note">Escuta pelo serviço de voz do próprio celular em vez do fair-auto. Na maioria dos celulares é o do Google, que pode enviar sua voz ao Google. O GrapheneOS não tem um, então o fair-auto continua usando o seu.</string>
     <string name="carset_vehicle_data_note">Adiciona um bloco Dados do veículo: uma leitura bruta e ao vivo do canal de sensores da central multimídia. Os rótulos dos campos (velocidade, RPM, combustível...) vêm de outros projetos de engenharia reversa e não foram verificados neste carro. Trate como palpite, não como fato, até ver um deles mudar com seus próprios olhos.</string>
     <string name="carset_adaptive_note">Reduz a qualidade da imagem quando o carro, ou o Wi-Fi dele, não acompanha, e aumenta de novo quando consegue. Vale na próxima conexão.</string>
     <string name="carset_usable_height">Altura útil %1$dpx de 480</string>
@@ -467,11 +467,11 @@
     <string name="media_press_play">Aperte o play para continuar de onde parou, ou encontre algo em Navegar.</string>
 
     <string name="media_keeps_library">%1$s não compartilha a biblioteca.</string>
-    <string name="media_needs_access">O Graphene Auto ainda pode tocar quando tiver acesso às notificações. Permita no celular quando estiver estacionado.</string>
+    <string name="media_needs_access">O fair-auto ainda pode tocar quando tiver acesso às notificações. Permita no celular quando estiver estacionado.</string>
     <string name="media_not_running">%1$s não está aberto.</string>
-    <string name="media_not_running_body">%1$s toca pelo player do Graphene Auto, mas só enquanto está aberto no celular. Abra uma vez e ele continua tocando aqui no carro.</string>
+    <string name="media_not_running_body">%1$s toca pelo player do fair-auto, mas só enquanto está aberto no celular. Abra uma vez e ele continua tocando aqui no carro.</string>
     <string name="media_open_app">Abrir %1$s</string>
-    <string name="media_refused">%1$s não deixou o Graphene Auto navegar nele.</string>
+    <string name="media_refused">%1$s não deixou o fair-auto navegar nele.</string>
     <string name="media_refused_body">Alguns apps de mídia só aceitam o host do próprio Google.</string>
     <string name="media_connecting">Conectando a %1$s…</string>
     <string name="media_search">Pesquisar em %1$s</string>
@@ -493,8 +493,8 @@
     <string name="media_nothing_queued">Nada na fila.</string>
     <string name="media_play">Tocar</string>
 
-    <string name="media_queue_empty_idle">Nada tocando - nem todo app conta ao Graphene Auto o que vem depois.</string>
-    <string name="media_queue_empty_playing">Só o que já está tocando - nem todo app conta ao Graphene Auto o que vem depois.</string>
+    <string name="media_queue_empty_idle">Nada tocando - nem todo app conta ao fair-auto o que vem depois.</string>
+    <string name="media_queue_empty_playing">Só o que já está tocando - nem todo app conta ao fair-auto o que vem depois.</string>
 
     <!-- Player controls -->
     <string name="player_previous">Anterior</string>
@@ -583,7 +583,7 @@
 
     <!-- Weather -->
     <string name="weather_waiting_fix">Aguardando a localização.</string>
-    <string name="weather_allow_location">Permita a localização para o Graphene Auto no celular para ver o clima.</string>
+    <string name="weather_allow_location">Permita a localização para o fair-auto no celular para ver o clima.</string>
     <string name="weather_unreachable">Não foi possível acessar o serviço de clima.</string>
     <string name="weather_clear">Céu limpo</string>
     <string name="weather_mostly_clear">Predominantemente limpo</string>
@@ -625,7 +625,7 @@
     <string name="dialer_no_contacts">Nenhum contato com número de telefone encontrado.</string>
     <string name="dialer_search">Pesquisar contatos</string>
 
-    <string name="dialer_needs_permission">O Graphene Auto precisa das permissões Telefone e Contatos para ligar daqui. Permita no celular quando estiver estacionado.</string>
+    <string name="dialer_needs_permission">O fair-auto precisa das permissões Telefone e Contatos para ligar daqui. Permita no celular quando estiver estacionado.</string>
     <string name="dialer_no_match">Nenhum contato corresponde a “%1$s”.</string>
     <string name="dialer_call_who">Ligar para %1$s?</string>
 
@@ -634,10 +634,10 @@
     <string name="carui_drive_safely">Dirija com segurança</string>
     <string name="carui_understand">Entendi</string>
 
-    <string name="carui_unofficial">O Graphene Auto é um software não oficial: não foi feito nem revisado por nenhuma montadora, e pode falhar sem aviso.</string>
+    <string name="carui_unofficial">O fair-auto é um software não oficial: não foi feito nem revisado por nenhuma montadora, e pode falhar sem aviso.</string>
     <string name="carui_never_interact">Nunca mexa nesta tela enquanto dirige. Defina a rota ou a música antes de sair e depois mantenha a atenção na estrada.</string>
     <string name="carui_this_app">Este app</string>
-    <string name="carui_app_unsupported">%1$s ainda não funciona com o Graphene Auto.</string>
+    <string name="carui_app_unsupported">%1$s ainda não funciona com o fair-auto.</string>
     <string name="carui_app_unsupported_body">Ele não abriu. Alguns apps só rodam no Android Auto do Google.</string>
 
     <!-- Nav bar -->
@@ -659,7 +659,7 @@
     <string name="notif_title">Notificações</string>
     <string name="notif_clear_all">Limpar tudo</string>
     <string name="notif_empty">Nada ainda. Novas notificações do celular aparecerão aqui.</string>
-    <string name="notif_off">O Graphene Auto precisa de acesso às notificações para mostrá-las aqui. Permita no celular quando estiver estacionado.</string>
+    <string name="notif_off">O fair-auto precisa de acesso às notificações para mostrá-las aqui. Permita no celular quando estiver estacionado.</string>
     <string name="notif_replied">Respondida</string>
 
     <!-- Messages -->
@@ -696,7 +696,7 @@
     <string name="call_answer">Atender</string>
 
     <!-- Screen sharing -->
-    <string name="phoneapps_touch_off">O toque está desativado. Ative o Graphene Auto em Configurações &gt; Acessibilidade no celular.</string>
+    <string name="phoneapps_touch_off">O toque está desativado. Ative o fair-auto em Configurações &gt; Acessibilidade no celular.</string>
 
     <!-- What's new in the car -->
     <string name="whatsnew_show_after">Mostrar após atualizações</string>
@@ -709,7 +709,7 @@
     <string name="keyboard_submit">Enviar</string>
 
     <!-- Launcher -->
-    <string name="launcher_broken">Não funciona com o Graphene Auto</string>
+    <string name="launcher_broken">Não funciona com o fair-auto</string>
 
     <!-- Car app stage -->
     <string name="stage_car_app">App do carro</string>
@@ -813,11 +813,11 @@
 
     <!-- Cluster screen -->
     <string name="car_cluster_video">Cartão de curva no painel de instrumentos</string>
-    <string name="car_cluster_video_note">Para um carro com uma segunda tela no painel de instrumentos: o Graphene Auto mostra a próxima curva nela. Vale na próxima conexão.</string>
+    <string name="car_cluster_video_note">Para um carro com uma segunda tela no painel de instrumentos: o fair-auto mostra a próxima curva nela. Vale na próxima conexão.</string>
 
     <!-- Connection status on Home -->
     <string name="status_idle">Não conectado</string>
-    <string name="status_idle_detail">Conecte o cabo na porta USB do carro, ou conecte sem fio. O Graphene Auto abre sozinho quando o carro responde.</string>
+    <string name="status_idle_detail">Conecte o cabo na porta USB do carro, ou conecte sem fio. O fair-auto abre sozinho quando o carro responde.</string>
     <string name="status_connecting">Conectando</string>
     <string name="status_projecting">Projetando</string>
     <string name="status_projecting_detail">Transmitindo para a central multimídia.</string>
@@ -825,7 +825,7 @@
     <string name="status_disconnected_detail">A central multimídia não está mais conectada.</string>
     <string name="places_title">Lugares salvos</string>
     <string name="places_sub">Diga “navigate home” em qualquer app de mapas</string>
-    <string name="places_intro">Diga “navigate home”, “take me to work” ou “navigate to” com um nome seu, e o Graphene Auto envia o endereço para o seu app de mapas. Por enquanto os comandos de voz são só em inglês.</string>
+    <string name="places_intro">Diga “navigate home”, “take me to work” ou “navigate to” com um nome seu, e o fair-auto envia o endereço para o seu app de mapas. Por enquanto os comandos de voz são só em inglês.</string>
     <string name="places_home">Casa</string>
     <string name="places_work">Trabalho</string>
     <string name="places_other">Lugar %1$d</string>
@@ -833,7 +833,7 @@
     <string name="places_address">Endereço</string>
     <string name="places_here">Usar onde estou</string>
     <string name="places_finding">Procurando…</string>
-    <string name="places_not_found">O Graphene Auto não encontrou onde você está. Veja se a localização está ligada.</string>
+    <string name="places_not_found">O fair-auto não encontrou onde você está. Veja se a localização está ligada.</string>
     <string name="places_clear">Limpar</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_language_phone">O mesmo do celular</string>
@@ -846,19 +846,19 @@
     <string name="bt_address_not_now">Agora não</string>
     <string name="bt_address_open">Abrir Sobre o telefone</string>
     <string name="bt_address_type">Digitar</string>
-    <string name="bt_address_use_body">O Graphene Auto passa o endereço para o seu carro, para ele saber que este é o celular pareado.</string>
+    <string name="bt_address_use_body">O fair-auto passa o endereço para o seu carro, para ele saber que este é o celular pareado.</string>
     <string name="bt_address_use_title">Usar este endereço Bluetooth?</string>
     <string name="bt_address_your_car">o seu carro</string>
     <string name="car_apps_finding">Procurando apps…</string>
     <string name="car_apps_none">Nenhum app para carro encontrado</string>
     <string name="car_apps_sub">Escolha quais apps aparecem no carro</string>
-    <string name="car_audio_blocked">%1$s não deixa outros apps tocarem o som dele, então ele não chega ao carro pelo Graphene Auto. Tente outro app de música.</string>
-    <string name="car_audio_switched">Este carro desliga a música por Bluetooth enquanto o Graphene Auto roda, então a música agora passa pelo Graphene Auto. Permita o aviso no seu celular.</string>
+    <string name="car_audio_blocked">%1$s não deixa outros apps tocarem o som dele, então ele não chega ao carro pelo fair-auto. Tente outro app de música.</string>
+    <string name="car_audio_switched">Este carro desliga a música por Bluetooth enquanto o fair-auto roda, então a música agora passa pelo fair-auto. Permita o aviso no seu celular.</string>
     <string name="car_autoplay_note">Retoma a música de onde parou assim que o carro conecta.</string>
     <string name="car_density">Densidade da tela do carro</string>
     <string name="car_density_note">Texto e controles maiores, inclusive nos apps. Tente 200 DPI com Tamanho em Normal. Reconecte o carro ou reabra a prévia para aplicar. Se os controles ficarem cortados, escolha menos DPI ou Do carro.</string>
     <string name="car_directions_over_music">Instruções pelo canal de música</string>
-    <string name="car_directions_over_music_note">Para um carro que cai a conexão ou reinicia depois de uma instrução falada. O Graphene Auto mistura cada instrução na música em vez de usar o canal de navegação do carro.</string>
+    <string name="car_directions_over_music_note">Para um carro que cai a conexão ou reinicia depois de uma instrução falada. O fair-auto mistura cada instrução na música em vez de usar o canal de navegação do carro.</string>
     <string name="car_experimental_note">Recursos ainda em teste. Podem não funcionar em todos os carros.</string>
     <string name="car_player_beside_map_note">O lado do mapa onde o player se encaixa quando você toca no botão de encaixar.</string>
     <string name="carset_advanced">Avançado</string>
@@ -870,13 +870,13 @@
     <string name="dialer_missed">Perdida · %1$s</string>
     <string name="dialer_no_recents">Nenhuma chamada recente.</string>
     <string name="dialer_recents">Recentes</string>
-    <string name="dialer_recents_needs_permission">O Graphene Auto precisa da permissão Registro de chamadas para listar as chamadas recentes.</string>
+    <string name="dialer_recents_needs_permission">O fair-auto precisa da permissão Registro de chamadas para listar as chamadas recentes.</string>
     <string name="help_bluetooth_first">Conecte o Bluetooth antes do cabo.</string>
     <string name="help_bluetooth_first_detail">Se a música por Bluetooth não conectar, deixe o carro achar o celular por Bluetooth primeiro e depois conecte o cabo. Alguns carros se confundem quando o cabo vem primeiro.</string>
     <string name="help_usb_data">Permita dados por USB.</string>
     <string name="help_usb_data_detail">O GrapheneOS pode bloquear dados na porta USB. Se o controle da porta USB-C estiver em Somente carregamento, o carro nunca vê o celular, mesmo com um cabo de dados. Ajuste para permitir dados.</string>
-    <string name="launcher_in_car">Este aparelho está conectado a um carro, então o Graphene Auto está na tela do carro.</string>
-    <string name="launcher_open_gearslip">Abrir Graphene Auto</string>
+    <string name="launcher_in_car">Este aparelho está conectado a um carro, então o fair-auto está na tela do carro.</string>
+    <string name="launcher_open_gearslip">Abrir fair-auto</string>
     <string name="nav_arrival">chegada</string>
     <string name="nav_lane_any">Qualquer faixa</string>
     <string name="nav_lane_from_left">Use a faixa %1$d a partir da esquerda</string>
@@ -895,19 +895,19 @@
     </plurals>
     <string name="nav_to_go">restantes</string>
     <string name="settings_bt_address">Endereço Bluetooth do celular</string>
-    <string name="settings_bt_address_hint">Copie nas configurações do Android, em Sobre o telefone. O Graphene Auto passa o endereço para o carro, para ele saber que o celular no cabo é o pareado.</string>
+    <string name="settings_bt_address_hint">Copie nas configurações do Android, em Sobre o telefone. O fair-auto passa o endereço para o carro, para ele saber que o celular no cabo é o pareado.</string>
     <string name="settings_bt_address_invalid">Isso não é um endereço Bluetooth. Ele se parece com 12:34:56:78:9A:BC.</string>
-    <string name="settings_bt_address_off">Não definido. Só para um carro que desliga o Bluetooth quando o Graphene Auto conecta.</string>
+    <string name="settings_bt_address_off">Não definido. Só para um carro que desliga o Bluetooth quando o fair-auto conecta.</string>
     <string name="settings_use_as_launcher">Usar como inicializador</string>
-    <string name="settings_use_as_launcher_off">Para uma central multimídia ou um tablet no painel. A tela de carro do Graphene Auto vira a tela inicial deste aparelho.</string>
-    <string name="settings_use_as_launcher_on">O Graphene Auto pode ser a tela inicial deste aparelho. Escolha em App de início padrão.</string>
+    <string name="settings_use_as_launcher_off">Para uma central multimídia ou um tablet no painel. A tela de carro do fair-auto vira a tela inicial deste aparelho.</string>
+    <string name="settings_use_as_launcher_on">O fair-auto pode ser a tela inicial deste aparelho. Escolha em App de início padrão.</string>
     <string name="status_no_car">O celular está carregando, mas nenhum carro respondeu. Alguns cabos só carregam; tente um que transmita dados.</string>
     <string name="status_no_car_graphene">O celular está carregando, mas nenhum carro respondeu. Verifique se o controle da porta USB-C, em Segurança e privacidade, permite dados e não está em Somente carregamento.</string>
     <string name="status_open_settings">Abrir configurações</string>
-    <string name="status_stuck_cable">O carro ainda não mostrou o Graphene Auto. Desconecte o cabo, espere alguns segundos e conecte de novo. Se continuar, tente outro cabo ou porta USB e compartilhe o registro em uma issue.</string>
-    <string name="status_stuck_wireless">O carro ainda não mostrou o Graphene Auto. Desligue e ligue o carro, ou conecte com um cabo. Se continuar, compartilhe o registro em uma issue.</string>
+    <string name="status_stuck_cable">O carro ainda não mostrou o fair-auto. Desconecte o cabo, espere alguns segundos e conecte de novo. Se continuar, tente outro cabo ou porta USB e compartilhe o registro em uma issue.</string>
+    <string name="status_stuck_wireless">O carro ainda não mostrou o fair-auto. Desligue e ligue o carro, ou conecte com um cabo. Se continuar, compartilhe o registro em uma issue.</string>
     <string name="update_installed_text">Instalada pelo Wi-Fi enquanto nenhum carro estava conectado.</string>
-    <string name="update_installed_title">Graphene Auto atualizado para %1$s</string>
+    <string name="update_installed_title">fair-auto atualizado para %1$s</string>
     <string name="update_silent">Instalar atualizações sozinho</string>
     <string name="update_silent_sub">Só versões finais, pelo Wi-Fi, quando nenhum carro está conectado</string>
     <string name="assist_listening">Ouvindo…</string>
@@ -926,7 +926,7 @@
     <string name="web_remove_this_bookmark">Remover da página inicial</string>
     <string name="browser_search_engine">Mecanismo de busca</string>
     <string name="browser_bookmarks">Favoritos</string>
-    <string name="browser_bookmarks_note">Aparecem como blocos na página inicial do navegador. Você também pode compartilhar uma página com o Graphene Auto de qualquer navegador.</string>
+    <string name="browser_bookmarks_note">Aparecem como blocos na página inicial do navegador. Você também pode compartilhar uma página com o fair-auto de qualquer navegador.</string>
     <string name="browser_add_bookmark">Adicionar favorito</string>
     <string name="browser_bookmark_name">Nome</string>
     <string name="browser_bookmark_address">Endereço da web</string>
@@ -941,18 +941,18 @@
     <string name="browser_list_note">Qualquer lista no formato Adblock Plus, como uma para o seu idioma ou região.</string>
     <string name="browser_update_lists">Atualizar listas agora</string>
     <string name="browser_lists_status">%1$d regras, atualizadas %2$s</string>
-    <string name="browser_lists_never">%1$d regras, da cópia incluída no Graphene Auto</string>
+    <string name="browser_lists_never">%1$d regras, da cópia incluída no fair-auto</string>
     <string name="browser_updating">Atualizando…</string>
     <string name="browser_update_failed">Não foi possível atualizar. %1$s</string>
-    <string name="browser_shared_added">Adicionado à página inicial do Graphene Auto</string>
+    <string name="browser_shared_added">Adicionado à página inicial do fair-auto</string>
     <string name="browser_shared_not_url">Isso não é um endereço da web</string>
-    <string name="browser_share_label">Página inicial do Graphene Auto</string>
+    <string name="browser_share_label">Página inicial do fair-auto</string>
     <string name="summary_adblock_on">Anúncios bloqueados</string>
     <string name="summary_adblock_off">Anúncios não bloqueados</string>
     <string name="car_nav_mic">Botão do microfone</string>
     <string name="car_nav_mic_note">O botão do assistente na barra de navegação. O botão de voz do carro funciona de qualquer jeito.</string>
     <string name="car_apps_add">Adicionar um app</string>
-    <string name="car_apps_add_note">Para um app que o carro não lista: a música toca pelo player do Graphene Auto, ou as mensagens aparecem em Mensagens.</string>
+    <string name="car_apps_add_note">Para um app que o carro não lista: a música toca pelo player do fair-auto, ou as mensagens aparecem em Mensagens.</string>
     <string name="car_apps_add_pick">Escolha um app</string>
     <string name="car_apps_add_as">Mostrar %1$s como</string>
     <string name="car_apps_as_media">Música e áudio</string>
@@ -964,7 +964,7 @@
     <string name="cert_link">Baixar de um link</string>
     <string name="cert_link_sub">Um arquivo de certificado confiável, em um endereço que você cola</string>
     <string name="cert_link_title">Certificado de um link</string>
-    <string name="cert_link_note">Cole o endereço de um arquivo .p12, ou de um certificado e sua chave em PEM ou DER. O Graphene Auto converte para o formato que o carro precisa.</string>
+    <string name="cert_link_note">Cole o endereço de um arquivo .p12, ou de um certificado e sua chave em PEM ou DER. O fair-auto converte para o formato que o carro precisa.</string>
     <string name="cert_link_label">Link do certificado ou do .p12</string>
     <string name="cert_link_key">Link da chave privada</string>
     <string name="cert_link_key_note">É um certificado sem a chave. Cole também o link da chave.</string>

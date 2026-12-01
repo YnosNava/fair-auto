@@ -27,23 +27,23 @@ import java.security.MessageDigest
 /**
  * Pairs the phone with the car over Bluetooth the first time they meet, so calls (and music, when
  * the driver chose Bluetooth audio) reach the car's speakers. Android Auto does this on its own;
- * Graphene Auto asks first, on the car screen.
+ * fair-auto asks first, on the car screen.
  *
- * The car names its Bluetooth address in its service list. When the driver taps Pair, Graphene Auto
+ * The car names its Bluetooth address in its service list. When the driver taps Pair, fair-auto
  * opens the car's Bluetooth channel and sends what Android Auto sends:
  *
  *   -> CHANNEL_OPEN_REQUEST                 <- CHANNEL_OPEN_RESPONSE
  *   -> PairingRequest { phone_address, method }
  *   <- PairingResponse { status, already_paired }
  *
- * then starts pairing from the phone. Two things Android Auto has that Graphene Auto can't: the
+ * then starts pairing from the phone. Two things Android Auto has that fair-auto can't: the
  * phone's own Bluetooth address (apps get a placeholder), and confirming the pairing code without
  * asking. So a car may turn the request down, and the phone always shows its pairing dialog. The
  * channel stays closed unless the driver taps Pair: every new channel is a risk to cars that work.
  *
  * The one exception is a driver who typed the phone's real address into Settings. A VW MIB2 drops
  * an already paired phone's Bluetooth when it connects over USB, because nothing tells it the two
- * are the same phone (issue #28). With the address, Graphene Auto opens the channel on every connection
+ * are the same phone (issue #28). With the address, fair-auto opens the channel on every connection
  * and sends the same request, which is how Android Auto says so.
  */
 object CarBluetooth {
@@ -87,7 +87,7 @@ object CarBluetooth {
     private val _addressWanted = MutableStateFlow<String?>(null)
 
     /**
-     * A car paired over Bluetooth connected while Graphene Auto didn't know the phone's address: the
+     * A car paired over Bluetooth connected while fair-auto didn't know the phone's address: the
      * car's name, for the phone's home screen to ask for it. Null when there's nothing to ask.
      * Issue #18: a 2021 Bolt hung up 25 seconds in until it was told which phone this is.
      */
@@ -156,7 +156,7 @@ object CarBluetooth {
     /**
      * Opens the car's Bluetooth channel though there's no pairing to do, as a real phone does on
      * every connection. Issue #18: a 2021 Bolt hangs up about 20 seconds in, and this is one of
-     * the two channels it offers that Graphene Auto never opened. Without an address the driver typed,
+     * the two channels it offers that fair-auto never opened. Without an address the driver typed,
      * it only opens the channel: a made-up address could set the car pairing with the wrong phone.
      */
     fun announce(why: String) {
@@ -329,7 +329,7 @@ object CarBluetooth {
         runCatching { appContext?.unregisterReceiver(r) }
     }
 
-    /** The car as a Bluetooth device, or null (and logged) when Graphene Auto can't reach Bluetooth. */
+    /** The car as a Bluetooth device, or null (and logged) when fair-auto can't reach Bluetooth. */
     private fun device(): BluetoothDevice? {
         val context = appContext ?: run {
             log.w("can't check pairing: Bluetooth isn't set up yet")

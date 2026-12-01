@@ -145,7 +145,7 @@ internal object ChromeType {
     val body: androidx.compose.ui.text.TextStyle
         @Composable get() = MaterialTheme.typography.titleMedium
 
-    /** The smallest text Graphene Auto draws over a map - still large enough to read while moving. */
+    /** The smallest text fair-auto draws over a map - still large enough to read while moving. */
     val label: androidx.compose.ui.text.TextStyle
         @Composable get() = MaterialTheme.typography.bodyLarge
 }
@@ -354,7 +354,7 @@ internal fun ActionButton(action: Action, large: Boolean = false, modifier: Modi
         AppIconBadge()
         return
     }
-    // On an app's first screen, opened from the launcher, Graphene Auto's own close button is already
+    // On an app's first screen, opened from the launcher, fair-auto's own close button is already
     // the way out; a back arrow beside it did the same thing twice. Deeper in, it stays.
     val atRoot by connection.atRoot.collectAsState()
     if (action.type == Action.TYPE_BACK && atRoot && connection === CarServices.browse) return

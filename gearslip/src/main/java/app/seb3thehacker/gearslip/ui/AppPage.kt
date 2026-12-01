@@ -50,7 +50,7 @@ import app.seb3thehacker.gearslip.R
 class PageApp(val name: String, val packageName: String, val url: String?, val about: String?)
 
 /**
- * One app's page, over whatever opened it: its icon, its own sentence, the Works with Graphene Auto
+ * One app's page, over whatever opened it: its icon, its own sentence, the Works with fair-auto
  * mark when it declares the flag, and one button, to open it or to get it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -150,7 +150,7 @@ fun AppPage(app: PageApp, onDismiss: () -> Unit) {
     }
 }
 
-/** The Works with Graphene Auto mark: the logo's gear and the words, on a tinted pill. */
+/** The Works with fair-auto mark: the logo's gear and the words, on a tinted pill. */
 @Composable
 fun WorksWithMark(modifier: Modifier = Modifier) {
     Row(

@@ -134,7 +134,7 @@ private fun glyph(icon: ImageVector): @Composable (Color) -> Unit = { tint ->
 private fun granted(context: Context, permissions: Array<String>): Boolean =
     permissions.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
-/** Whether Graphene Auto already holds the hidden `PROJECT_MEDIA` app-op an adb command grants -
+/** Whether fair-auto already holds the hidden `PROJECT_MEDIA` app-op an adb command grants -
  * checked the same way the platform checks it, since there is no public permission for it. */
 private fun hasProjectMediaOp(context: Context): Boolean {
     val ops = context.getSystemService(AppOpsManager::class.java) ?: return false
@@ -149,7 +149,7 @@ private fun hasCallScreeningRole(context: Context): Boolean {
     return runCatching { roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING) }.getOrDefault(false)
 }
 
-/** Whether the driver has already granted Graphene Auto's [GearslipNotificationListener] access. */
+/** Whether the driver has already granted fair-auto's [GearslipNotificationListener] access. */
 private fun hasNotificationAccess(context: Context): Boolean {
     val manager = context.getSystemService(NotificationManager::class.java) ?: return false
     val component = ComponentName(context, GearslipNotificationListener::class.java)

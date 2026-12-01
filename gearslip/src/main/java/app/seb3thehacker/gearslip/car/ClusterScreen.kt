@@ -62,7 +62,7 @@ import kotlinx.coroutines.flow.StateFlow
  * wide strip: on an Audi's virtual cockpit it ran under the rev counter and the bottom bar (#56).
  *
  * When the main screen's navigation app has a session for clusters, it draws its map to the
- * right of the card, on a surface Graphene Auto lends that session as it does the main one.
+ * right of the card, on a surface fair-auto lends that session as it does the main one.
  */
 @Composable
 internal fun ClusterScreen(marginX: Int, marginY: Int, densityDpi: Int, clearArea: StateFlow<Insets?>) {

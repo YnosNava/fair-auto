@@ -149,7 +149,7 @@ object AssistantCommands {
                 else -> saved.label
             }
             if (saved.address.isBlank()) {
-                return "You haven't saved a $name address yet. Add it under Saved places in Graphene Auto's settings on your phone."
+                return "You haven't saved a $name address yet. Add it under Saved places in fair-auto's settings on your phone."
             }
             destination = saved.address
             spoken = if (slot == SavedPlaces.HOME) "home" else "to $name"
@@ -321,7 +321,7 @@ object AssistantCommands {
                 ?: return null
             ).replace(Regex(" (?:on|at) (?:their |his |her )?(?:mobile|cell|phone|home|work)$"), "").trim()
         if (name.isBlank()) return "Who should I call?"
-        if (!hasCallPermissions(context)) return "Graphene Auto needs the phone and contacts permissions first, from the phone screen."
+        if (!hasCallPermissions(context)) return "fair-auto needs the phone and contacts permissions first, from the phone screen."
 
         val match = withContext(Dispatchers.IO) {
             loadContacts(context).firstOrNull { it.name.lowercase().contains(name) }
@@ -342,7 +342,7 @@ object AssistantCommands {
         if (name.isBlank()) return null
         val wanted = APP_NICKNAMES[name] ?: name
 
-        // Graphene Auto's own apps come first in the list, so "phone" opens its dialer, not the phone's.
+        // fair-auto's own apps come first in the list, so "phone" opens its dialer, not the phone's.
         val match = bestMatch(allEntries(context), wanted) { it.label }
             ?: return "I couldn't find an app called $name."
 
@@ -352,7 +352,7 @@ object AssistantCommands {
 
     private val EXIT_WORDS = setOf("exit", "exit graphene auto", "close graphene auto", "quit", "quit graphene auto", "open exit")
 
-    /** Other names people use for Graphene Auto's own apps. */
+    /** Other names people use for fair-auto's own apps. */
     private val APP_NICKNAMES = mapOf(
         "web" to "browser", "internet" to "browser", "the web" to "browser", "web browser" to "browser",
         "dialer" to "phone", "the dialer" to "phone", "keypad" to "phone",

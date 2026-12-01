@@ -93,7 +93,7 @@ object CarKeys {
             return true
         }
         if (!down) return keyCode in WANTED
-        // Null until the car shows Graphene Auto's screen. Some head units (Renault R-Link 2, a 2020
+        // Null until the car shows fair-auto's screen. Some head units (Renault R-Link 2, a 2020
         // Civic) press Play right after connecting, while still on their own screen, and reaching
         // for media then ended the session.
         val media = CarServices.mediaOrNull()

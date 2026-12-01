@@ -157,7 +157,7 @@ private fun Arrow() = Icon(
 
 /**
  * Android 13 and later choose an app's language in their own settings, from the languages
- * Graphene Auto declares; this opens that page, which few people find on their own (issue #51).
+ * fair-auto declares; this opens that page, which few people find on their own (issue #51).
  */
 @Composable
 private fun LanguageRow() {
@@ -184,7 +184,7 @@ private fun LanguageRow() {
     )
 }
 
-/** The setup guide replay, and where Graphene Auto lives outside the app. */
+/** The setup guide replay, and where fair-auto lives outside the app. */
 @Composable
 private fun AboutSection(onReplayTutorial: () -> Unit) {
     SettingsSection(stringResource(R.string.settings_about)) {
@@ -200,7 +200,7 @@ private fun AboutSection(onReplayTutorial: () -> Unit) {
     }
 }
 
-/** Off, a stock Android Auto app or head unit answers the USB connection instead of Graphene Auto. */
+/** Off, a stock Android Auto app or head unit answers the USB connection instead of fair-auto. */
 @Composable
 private fun ConnectionSection() {
     val context = LocalContext.current
@@ -223,7 +223,7 @@ private fun ConnectionSection() {
             Modifier.toggleable(launcher, role = Role.Switch) {
                 launcher = it
                 LauncherMode.setEnabled(context, it)
-                // Android doesn't switch home apps by itself; this is where the driver picks Graphene Auto.
+                // Android doesn't switch home apps by itself; this is where the driver picks fair-auto.
                 if (it) LauncherMode.openHomeChoice(context)
             },
             subtitle = stringResource(if (launcher) R.string.settings_use_as_launcher_on else R.string.settings_use_as_launcher_off),
@@ -257,7 +257,7 @@ private fun ConnectionSection() {
 }
 
 /**
- * Where the car's sound comes from: Bluetooth, or through Graphene Auto over the car link. Takes
+ * Where the car's sound comes from: Bluetooth, or through fair-auto over the car link. Takes
  * effect at once when a car is connected. The chosen pill is filled in the main colour, the
  * other tonal, like the buttons on Home.
  */
@@ -267,7 +267,7 @@ private fun CarAudioSetting() {
     val thisCar by app.seb3thehacker.gearslip.car.CarSettings.thisCarPipes.collectAsState()
     val through = pipe || thisCar
     val scheme = MaterialTheme.colorScheme
-    // Android won't let Graphene Auto capture navigation voices, only media, so they stay on the phone.
+    // Android won't let fair-auto capture navigation voices, only media, so they stay on the phone.
     SettingsRow(
         stringResource(R.string.car_audio),
         subtitle = if (through) stringResource(R.string.home_audio_usb_warning) else null,

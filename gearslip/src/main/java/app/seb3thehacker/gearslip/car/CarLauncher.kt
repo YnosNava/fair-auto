@@ -178,8 +178,8 @@ private sealed interface AppTile {
  *   one tile under its own name.
  * - A media app with both a car screen and a player (Spotify) gets both, the screen labelled
  *   "· Browse", since they really are different screens - unless the screen is known to refuse
- *   Graphene Auto, when the Browse tile would only report that and the player already covers it.
- * - A messenger's own car screen (Google Messages) won't start under Graphene Auto, and Graphene Auto's
+ *   fair-auto, when the Browse tile would only report that and the player already covers it.
+ * - A messenger's own car screen (Google Messages) won't start under fair-auto, and fair-auto's
  *   Messages screen does the job, so it gets only that - and a messenger that is also a media
  *   app keeps only its player.
  */
@@ -201,7 +201,7 @@ private fun tilesFor(
     }
 }
 
-/** Every app the launcher knows: Graphene Auto's own and the installed ones, rescans included. */
+/** Every app the launcher knows: fair-auto's own and the installed ones, rescans included. */
 @Composable
 internal fun rememberAllEntries(): List<Entry> {
     val context = LocalContext.current
@@ -370,12 +370,12 @@ fun CarLauncher() {
     }
 }
 
-/** A red disc with a white X: marks a tile known not to work with Graphene Auto yet. */
+/** A red disc with a white X: marks a tile known not to work with fair-auto yet. */
 /**
  * Whether [entry] gets the red X, in the car and in the phone's app list alike. Only apps that
  * don't work get one, and a patched copy that does (Waze through Morphe) never does, since
  * [KnownApps.isBroken] knows it by its signer. The X rates an app's own car screens; a messenger
- * shown on Graphene Auto's own Messages screen has none, so it gets one only when it's one of
+ * shown on fair-auto's own Messages screen has none, so it gets one only when it's one of
  * Google's apps, which never work (Google Maps lists itself only as a messenger).
  */
 internal fun markedBroken(context: android.content.Context, entry: Entry): Boolean {

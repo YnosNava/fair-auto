@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * Apps the driver added to the car by hand, for apps that never declared Android Auto support
  * (issue #84). A music app is driven through its playback session, the way Spotify's player is;
- * a messenger's notifications show on Graphene Auto's Messages screen, as any car messenger's do.
+ * a messenger's notifications show on fair-auto's Messages screen, as any car messenger's do.
  * Neither needs anything from the app's developer.
  */
 object CustomCarApps {

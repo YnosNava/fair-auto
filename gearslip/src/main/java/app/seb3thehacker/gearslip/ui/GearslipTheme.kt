@@ -11,7 +11,7 @@ import app.seb3thehacker.gearslip.car.theme.withTintedSurfaces
 
 /**
  * Material You: the palette comes from the wallpaper (minSdk 35, so dynamic color always exists),
- * unless Colours is Graphene Auto, with the same surfaces as the car screen, so the two look like one app.
+ * unless Colours is fair-auto, with the same surfaces as the car screen, so the two look like one app.
  */
 @Composable
 fun GearslipTheme(content: @Composable () -> Unit) {

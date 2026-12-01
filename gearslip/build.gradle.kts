@@ -41,7 +41,7 @@ android {
         versionCode = 3
         // -PgearslipVersionName=0.1.99-test makes a build that thinks it's older, to try the updater.
         versionName = project.findProperty("gearslipVersionName")?.toString() ?: "0.3.0-alpha"
-        manifestPlaceholders["appLabel"] = "Graphene Auto"
+        manifestPlaceholders["appLabel"] = "fair-auto"
     }
 
     signingConfigs {
@@ -70,7 +70,7 @@ android {
         debug {
             applicationIdSuffix = ".dev"
             signingConfigs.findByName("release")?.let { signingConfig = it }
-            manifestPlaceholders["appLabel"] = "Graphene Auto Debug"
+            manifestPlaceholders["appLabel"] = "fair-auto Debug"
             // English (XA) and Arabic (XB) under the phone's languages: stretched, accented and
             // right-to-left text, which shows what's still hardcoded and what doesn't fit.
             isPseudoLocalesEnabled = true

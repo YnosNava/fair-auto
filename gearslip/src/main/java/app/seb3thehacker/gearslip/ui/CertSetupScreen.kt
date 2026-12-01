@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Shown when Graphene Auto has no certificate loaded. Download is the one clear path; importing your
+ * Shown when fair-auto has no certificate loaded. Download is the one clear path; importing your
  * own file is offered as a smaller, secondary option underneath it.
  *
  * The app ships no certificates. Skipping generates a self-signed one, which a real head unit

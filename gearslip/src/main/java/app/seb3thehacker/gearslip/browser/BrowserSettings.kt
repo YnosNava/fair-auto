@@ -49,7 +49,7 @@ object BrowserSettings {
     private const val KEY_CUSTOM_LISTS = "adblock_custom_lists"
     private const val KEY_LAST_CHECK = "adblock_last_check"
 
-    /** The lists Graphene Auto ships a snapshot of, on unless turned off. */
+    /** The lists fair-auto ships a snapshot of, on unless turned off. */
     val BUILT_IN_LISTS = listOf(
         FilterList("easylist", "EasyList", "https://easylist.to/easylist/easylist.txt", builtIn = true, enabled = true),
         FilterList("easyprivacy", "EasyPrivacy", "https://easylist.to/easylist/easyprivacy.txt", builtIn = true, enabled = true),

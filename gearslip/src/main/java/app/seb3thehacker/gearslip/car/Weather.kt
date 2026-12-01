@@ -74,7 +74,7 @@ object Weather {
     @Volatile var previewOpen = false
 
     /**
-     * Location is read only while a car is connected or the preview is open. Opening Graphene Auto on
+     * Location is read only while a car is connected or the preview is open. Opening fair-auto on
      * the phone used to warm the forecast too, which read the location with no car anywhere.
      */
     private val mayLocate: Boolean

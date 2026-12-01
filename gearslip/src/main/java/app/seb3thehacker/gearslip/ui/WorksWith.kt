@@ -6,14 +6,14 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 
 /**
- * Apps that say they work with Graphene Auto, by a line in their manifest's `<application>`:
+ * Apps that say they work with fair-auto, by a line in their manifest's `<application>`:
  *
  * ```xml
  * <meta-data android:name="app.seb3thehacker.gearslip.works_with" android:value="true" />
  * <meta-data android:name="app.seb3thehacker.gearslip.about" android:resource="@string/gearslip_about" />
  * ```
  *
- * The second line is optional: one sentence for the app's page in Graphene Auto. Graphene Auto already sees
+ * The second line is optional: one sentence for the app's page in fair-auto. fair-auto already sees
  * every app with a launcher icon (the manifest's MAIN/LAUNCHER query), so reading these needs
  * nothing more.
  */

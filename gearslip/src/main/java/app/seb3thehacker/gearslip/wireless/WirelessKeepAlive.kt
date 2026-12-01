@@ -11,7 +11,7 @@ import android.os.IBinder
 import app.seb3thehacker.gearslip.GearslipLog
 
 /**
- * Keeps Graphene Auto in the foreground while a wireless car is connected, from the moment its
+ * Keeps fair-auto in the foreground while a wireless car is connected, from the moment its
  * Bluetooth channel opens until the drive ends. Android treats an app in the background as
  * unwanted and may refuse its Wi-Fi request or kill it, which is what happens to a start-up with
  * the phone locked in a pocket. It does no work of its own; the notification is the cost.
@@ -27,10 +27,10 @@ class WirelessKeepAlive : Service() {
         )
         val notification = Notification.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
-            .setContentTitle("Graphene Auto is connected to the car wirelessly")
+            .setContentTitle("fair-auto is connected to the car wirelessly")
             .setOngoing(true)
             .build()
-        // Refused if Android thinks Graphene Auto may not start one now; the start-up carries on
+        // Refused if Android thinks fair-auto may not start one now; the start-up carries on
         // without it, as it did before this service existed.
         runCatching {
             startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
