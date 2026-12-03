@@ -19,11 +19,41 @@ navigateur web.
 
 ## Ce qui change par rapport à Graphene Auto
 
+**Identité**
+
 - **Pensé pour le Fairphone 6 sous /e/OS** plutôt que pour GrapheneOS.
+- **Renommé « fair-auto »** partout : nom affiché, notifications, nom de l'APK
+  (`fair-auto-release.apk`) et nouveau logo. Le nom de paquet reste inchangé, pour ne
+  pas casser les applis voiture déjà appairées.
+
+**Vie privée (moins de réseau)**
+
 - **Pas de météo.** Votre position n'est plus envoyée à Open-Meteo.
 - **Pas de paroles.** Plus aucune requête vers BetterLyrics, LRCLIB ni KuGou.
-- **Mises à jour depuis ce dépôt**, avec des APK signés par la clé de fair-auto.
-  La vérification automatique reste désactivée par défaut.
+
+**Son et connexion à la voiture**
+
+- **Son par l'appli : écran entier demandé directement.** Depuis Android 14, le partage
+  ne proposait plus que « Une appli » ou « Tout l'écran », et seul le second capte le son
+  de toutes les applis. fair-auto demande désormais l'écran entier d'emblée.
+- **Un seul appareil dans la voiture.** fair-auto annonce le nom du téléphone (celui des
+  réglages), au lieu du modèle, pour que la voiture n'affiche pas Android Auto et le
+  Bluetooth comme deux appareils distincts.
+- **Micro de la voiture pour les applis autorisées.** Un interrupteur par appli (coupé par
+  défaut) ; une appli autorisée qui demande le micro via la Car App Library reçoit celui de
+  la voiture, 16 kHz mono, une à la fois.
+
+**Mises à jour**
+
+- **Depuis ce dépôt**, avec des APK signés par la clé de fair-auto. La vérification
+  automatique reste désactivée par défaut.
+- **Canal Alpha par défaut**, et le choix Stable / Alpha est de nouveau affiché dans les
+  réglages. Chaque version sort en pré-version alpha.
+
+**Développement**
+
+- **Analyses CodeQL et Trivy retirées** : indisponibles sur un dépôt privé et sources de
+  faux échecs. Seule la recette de publication est conservée.
 
 Tout le reste vient de Graphene Auto et de Gearslip.
 
