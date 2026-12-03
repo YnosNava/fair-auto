@@ -19,13 +19,6 @@ navigateur web.
 
 ## Ce qui change par rapport à Graphene Auto
 
-**Identité**
-
-- **Pensé pour le Fairphone 6 sous /e/OS** plutôt que pour GrapheneOS.
-- **Renommé « fair-auto »** partout : nom affiché, notifications, nom de l'APK
-  (`fair-auto-release.apk`) et nouveau logo. Le nom de paquet reste inchangé, pour ne
-  pas casser les applis voiture déjà appairées.
-
 **Vie privée (moins de réseau)**
 
 - **Pas de météo.** Votre position n'est plus envoyée à Open-Meteo.
