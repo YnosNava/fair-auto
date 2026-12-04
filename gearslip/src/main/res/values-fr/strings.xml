@@ -898,6 +898,8 @@
     <string name="settings_bt_address_hint">Copiez-la depuis les paramètres d\'Android, dans À propos du téléphone. fair-auto la transmet à la voiture, pour qu\'elle sache que le téléphone sur le câble est celui associé.</string>
     <string name="settings_bt_address_invalid">Ce n\'est pas une adresse Bluetooth. Elle ressemble à 12:34:56:78:9A:BC.</string>
     <string name="settings_bt_address_off">Non définie. Seulement pour une voiture qui coupe le Bluetooth quand fair-auto se connecte.</string>
+    <string name="settings_connect_handsfree">Connecter le mains libres au démarrage</string>
+    <string name="settings_connect_handsfree_sub">Monte le Bluetooth mains libres de la voiture au démarrage de la session, pour que les appels sortent dans la voiture. Au mieux ; certains systèmes le refusent.</string>
     <string name="settings_use_as_launcher">Utiliser comme lanceur</string>
     <string name="settings_use_as_launcher_off">Pour un autoradio ou une tablette sur le tableau de bord. L\'écran voiture de fair-auto devient l\'écran d\'accueil de cet appareil.</string>
     <string name="settings_use_as_launcher_on">fair-auto peut être l\'écran d\'accueil de cet appareil. Choisissez-le dans Application d\'accueil par défaut.</string>

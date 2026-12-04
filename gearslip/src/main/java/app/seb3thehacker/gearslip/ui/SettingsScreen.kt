@@ -253,6 +253,17 @@ private fun ConnectionSection() {
                 },
             )
         }
+        var connectHf by remember { mutableStateOf(AppSettings.connectHandsFree(context)) }
+        SettingsRow(
+            stringResource(R.string.settings_connect_handsfree),
+            Modifier.toggleable(connectHf, role = Role.Switch) {
+                connectHf = it
+                AppSettings.setConnectHandsFree(context, it)
+            },
+            subtitle = stringResource(R.string.settings_connect_handsfree_sub),
+            icon = Icons.Filled.Info,
+            trailing = { Switch(checked = connectHf, onCheckedChange = null) },
+        )
     }
 }
 

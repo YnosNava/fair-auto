@@ -3,6 +3,15 @@
 Graphene Auto's own versions, newest first. Like Gearslip, it is alpha software. Its version
 numbers are its own, not Gearslip's; each release says which Gearslip release it brings in.
 
+## 0.3.4-alpha (unreleased)
+
+### Added
+- On a new session, fair-auto asks the phone to connect the car's hands-free Bluetooth, so calls
+  play in the car without connecting Bluetooth by hand first. Some cars only bring up hands-free
+  before the cable and refuse it once Android Auto is running (a Renault Clio V, #74; Dacia's Media
+  Display); a connect started from the phone can still get through. Best effort — a privileged call
+  on some systems — and it never blocks the session. Toggle in Settings → Connection.
+
 ## 0.3.2-alpha (2026-12-01)
 
 ### Added

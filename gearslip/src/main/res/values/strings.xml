@@ -944,6 +944,8 @@
     <string name="settings_bt_address_off">Not set. Only for a car that drops Bluetooth when fair-auto connects.</string>
     <string name="settings_bt_address_hint">Copy it from Android\'s Settings, under About phone. fair-auto passes it to the car, so the car knows the phone on the cable is the one it\'s paired with.</string>
     <string name="settings_bt_address_invalid">That isn\'t a Bluetooth address. It looks like 12:34:56:78:9A:BC.</string>
+    <string name="settings_connect_handsfree">Connect hands-free on start</string>
+    <string name="settings_connect_handsfree_sub">Brings up the car\'s hands-free Bluetooth when the session starts, so calls play in the car. Best effort; some systems refuse it.</string>
     <string name="settings_use_as_launcher">Use as launcher</string>
     <string name="settings_use_as_launcher_off">For a head unit or a tablet on the dash. fair-auto\'s car screen becomes this device\'s home screen.</string>
     <string name="settings_use_as_launcher_on">fair-auto can be this device\'s home screen. Pick it under Default home app.</string>

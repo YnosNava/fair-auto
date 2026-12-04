@@ -138,6 +138,7 @@ object CarBluetooth {
         announcing = false
         log.i("the car offers Bluetooth pairing, methods=${service.pairingMethods}")
         val device = device() ?: return
+        if (device.bondState == BluetoothDevice.BOND_BONDED) connectHandsFree(device)
         when {
             device.bondState == BluetoothDevice.BOND_BONDED && typedAddress() != null -> {
                 log.i("already paired with this car - telling it which phone this is")
@@ -187,6 +188,7 @@ object CarBluetooth {
         val device = device() ?: return false
         return when {
             device.bondState == BluetoothDevice.BOND_BONDED -> {
+                connectHandsFree(device)
                 askForAddress(device, c.service.carAddress)
                 announce("the car is keeping its screen")
                 true
@@ -327,6 +329,46 @@ object CarBluetooth {
         val r = receiver ?: return
         receiver = null
         runCatching { appContext?.unregisterReceiver(r) }
+    }
+
+    /**
+     * Asks the phone to connect its hands-free (HFP) link to the car, so calls play in the car.
+     *
+     * The Android Auto handshake tells the car which phone this is, but some cars only bring up the
+     * hands-free link if it was connected before the cable, and refuse to add it from their own menu
+     * once Android Auto is running (a Renault Clio V, #74, and Dacia's Media Display). A connection
+     * started from the phone can still get through. connect() on the hands-free profile is a
+     * privileged call, so it may be refused on some systems: this is best effort, off the session's
+     * path, and never blocks it.
+     */
+    @SuppressLint("MissingPermission")
+    private fun connectHandsFree(device: BluetoothDevice) {
+        val context = appContext ?: return
+        if (!AppSettings.connectHandsFree(context)) return
+        if (context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) return
+        val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter ?: return
+        if (!adapter.isEnabled) return
+        val opened = runCatching {
+            adapter.getProfileProxy(context, object : android.bluetooth.BluetoothProfile.ServiceListener {
+                override fun onServiceConnected(profile: Int, proxy: android.bluetooth.BluetoothProfile) {
+                    runCatching {
+                        val headset = proxy as android.bluetooth.BluetoothHeadset
+                        if (headset.getConnectionState(device) == android.bluetooth.BluetoothProfile.STATE_CONNECTED) {
+                            log.i("hands-free already connected to the car")
+                        } else {
+                            log.i("asking the phone to connect the car's hands-free")
+                            val connect = android.bluetooth.BluetoothHeadset::class.java
+                                .getMethod("connect", BluetoothDevice::class.java)
+                            val accepted = connect.invoke(headset, device)
+                            log.i("hands-free connect requested (accepted=$accepted)")
+                        }
+                    }.onFailure { log.w("couldn't connect the car's hands-free: ${it.message}") }
+                    runCatching { adapter.closeProfileProxy(android.bluetooth.BluetoothProfile.HEADSET, proxy) }
+                }
+                override fun onServiceDisconnected(profile: Int) {}
+            }, android.bluetooth.BluetoothProfile.HEADSET)
+        }.getOrDefault(false)
+        if (!opened) log.w("couldn't open the hands-free profile to connect it")
     }
 
     /** The car as a Bluetooth device, or null (and logged) when fair-auto can't reach Bluetooth. */

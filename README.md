@@ -35,6 +35,10 @@ navigateur web.
 - **Micro de la voiture pour les applis autorisées.** Un interrupteur par appli (coupé par
   défaut) ; une appli autorisée qui demande le micro via la Car App Library reçoit celui de
   la voiture, 16 kHz mono, une à la fois.
+- **Connexion du mains libres au démarrage.** fair-auto demande au téléphone de monter le
+  Bluetooth mains libres de la voiture quand la session s'ouvre, pour que les appels sortent dans
+  la voiture sans manœuvre Bluetooth préalable. Au mieux : c'est un appel privilégié que certains
+  systèmes refusent, et il ne bloque jamais la session. Réglable dans Réglages → Connexion.
 
 **Mises à jour**
 

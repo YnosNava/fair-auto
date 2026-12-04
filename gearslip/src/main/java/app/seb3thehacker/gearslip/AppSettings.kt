@@ -12,6 +12,7 @@ object AppSettings {
     private const val KEY_SKIPPED_CERT_SETUP = "skipped_cert_setup"
     private const val KEY_SEEN_PERMISSIONS_SETUP = "seen_permissions_setup"
     private const val KEY_GEARSLIP_ENABLED = "gearslip_enabled"
+    private const val KEY_CONNECT_HANDSFREE = "connect_handsfree"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -58,6 +59,17 @@ object AppSettings {
      */
     fun gearslipEnabled(context: Context): Boolean =
         prefs(context).getBoolean(KEY_GEARSLIP_ENABLED, true)
+
+    /**
+     * fair-auto : tente de connecter le mains libres (HFP) de la voiture au démarrage de la session,
+     * pour que les appels sortent dans la voiture sans manœuvre Bluetooth préalable. Activé par défaut.
+     */
+    fun connectHandsFree(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_CONNECT_HANDSFREE, true)
+
+    fun setConnectHandsFree(context: Context, value: Boolean) {
+        prefs(context).edit().putBoolean(KEY_CONNECT_HANDSFREE, value).apply()
+    }
 
     fun setGearslipEnabled(context: Context, value: Boolean) {
         prefs(context).edit().putBoolean(KEY_GEARSLIP_ENABLED, value).apply()
