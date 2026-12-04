@@ -91,6 +91,22 @@ two sources needs Morphe's expert mode, and can fail on some phones: if it does,
 passes, bearinmindcat first, then Allow Gearslip on the result. Pick a Waze version both
 sources support, and skip **Change app name** if it renames the package.
 
+### Radarbot et les avertisseurs
+
+Pour que les bips et les voix d'un avertisseur de radars sortent dans la voiture quand le son
+passe par fair-auto :
+
+1. Dans Radarbot, ouvrez **Voix et son** et activez **« Utiliser le canal multimédia »**
+   (diffuser le son via le canal multimédia au lieu du canal de navigation).
+2. Laissez **« Lecture de l'audio via »** sur **Appareil par défaut**.
+
+Sans cela, les alertes empruntent le canal navigation, qu'une appli ordinaire n'a pas le droit
+de capter sous Android : elles resteraient sur le téléphone. Sur le canal multimédia, elles sont
+captées vers la voiture comme la musique.
+
+Revers : sur le canal multimédia, les alertes ne baissent plus la musique toutes seules. Si Radarbot
+propose un réglage pour **atténuer le volume de la musique pendant les alertes**, activez-le.
+
 ## Accès réseau
 
 L'appli ne se connecte que pour :
