@@ -3,7 +3,7 @@
 Graphene Auto's own versions, newest first. Like Gearslip, it is alpha software. Its version
 numbers are its own, not Gearslip's; each release says which Gearslip release it brings in.
 
-## 0.3.4-alpha (unreleased)
+## 0.3.5-alpha (2026-12-04)
 
 ### Added
 - On a new session, fair-auto asks the phone to connect the car's hands-free Bluetooth, so calls
