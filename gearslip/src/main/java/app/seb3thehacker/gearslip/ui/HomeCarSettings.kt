@@ -470,7 +470,7 @@ private fun AppRows() {
                     if (alertPkg != null) {
                         androidx.compose.material3.IconButton({ CarSettings.setAlertApp(alertPkg, !alertOn) }) {
                             Icon(
-                                androidx.compose.material.icons.Icons.Filled.Warning,
+                                androidx.compose.ui.res.painterResource(R.drawable.volume_up_24),
                                 stringResource(if (alertOn) R.string.car_apps_alert_revoke else R.string.car_apps_alert_grant, entry.label),
                                 tint = if (alertOn) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
