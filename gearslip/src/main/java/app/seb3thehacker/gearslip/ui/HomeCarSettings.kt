@@ -423,6 +423,7 @@ private fun AppRows() {
     val apps by LauncherCache.state.collectAsState()
     val hidden by CarSettings.hiddenApps.collectAsState()
     val micApps by CarSettings.micApps.collectAsState()
+    val alertApps by CarSettings.alertApps.collectAsState()
     // Its own scan, so an app installed since the last drive is here to choose.
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { LauncherCache.load(context, force = true) } }
     val rows = apps.orEmpty().mapNotNull { entry -> entry.componentId?.let { it to entry } }
@@ -438,6 +439,9 @@ private fun AppRows() {
         // Car screens (Car App Library) may ask for the car's microphone; each needs the driver's yes.
         val micPkg = entry.template?.component?.packageName
         val micOn = micPkg != null && micPkg in micApps
+        // A media app (e.g. a speed-camera alert) can be marked so its sound ducks the music.
+        val alertPkg = entry.media?.component?.packageName
+        val alertOn = alertPkg != null && alertPkg in alertApps
         if (i > 0) SettingsDivider()
         SettingsRow(
             entry.label,
@@ -445,6 +449,7 @@ private fun AppRows() {
             subtitle = listOfNotNull(
                 if (added) stringResource(R.string.car_apps_added_by_you) else null,
                 if (micOn) stringResource(R.string.car_apps_mic_allowed) else null,
+                if (alertOn) stringResource(R.string.car_apps_alert_on) else null,
             ).joinToString(" · ").ifEmpty { null },
             leading = {
                 Box {
@@ -462,6 +467,16 @@ private fun AppRows() {
             },
             trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (alertPkg != null) {
+                        androidx.compose.material3.IconButton({ CarSettings.setAlertApp(alertPkg, !alertOn) }) {
+                            Icon(
+                                androidx.compose.material.icons.Icons.Filled.Warning,
+                                stringResource(if (alertOn) R.string.car_apps_alert_revoke else R.string.car_apps_alert_grant, entry.label),
+                                tint = if (alertOn) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
+                            )
+                        }
+                    }
                     if (micPkg != null) {
                         androidx.compose.material3.IconButton({ CarSettings.setMicAllowed(micPkg, !micOn) }) {
                             Icon(

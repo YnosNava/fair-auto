@@ -39,6 +39,12 @@ navigateur web.
   Bluetooth mains libres de la voiture quand la session s'ouvre, pour que les appels sortent dans
   la voiture sans manœuvre Bluetooth préalable. Au mieux : c'est un appel privilégié que certains
   systèmes refusent, et il ne bloque jamais la session. Réglable dans Réglages → Connexion.
+- **Mélangeur à atténuation.** Marquez une appli comme « alerte » (l'icône d'avertissement à côté
+  d'elle dans Applis) : fair-auto la capte à part et **baisse la musique quand elle sonne**, pour
+  qu'un bip de radar ne soit pas noyé sous la musique. Deux jauges dans Réglages → Connexion règlent
+  de combien la musique baisse et le volume de l'alerte. L'appli d'alerte doit être sur le canal
+  multimédia. Au mieux : si le système n'autorise pas deux captures, fair-auto revient au flux unique
+  (sans atténuation) et le note dans le journal.
 
 **Mises à jour**
 

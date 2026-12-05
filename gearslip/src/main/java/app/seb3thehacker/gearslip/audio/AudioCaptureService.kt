@@ -117,6 +117,126 @@ class AudioCaptureService : Service() {
     }
 
     private fun beginCapture(token: MediaProjection) {
+        val alertUids = resolveAlertUids()
+        if (alertUids.isNotEmpty() && beginMixedCapture(token, alertUids)) return
+        beginSingleCapture(token)
+    }
+
+    /** UIDs of the apps marked as alerts, resolved from their packages. */
+    private fun resolveAlertUids(): Set<Int> {
+        val pkgs = app.seb3thehacker.gearslip.car.CarSettings.alertApps.value
+        if (pkgs.isEmpty()) return emptySet()
+        return pkgs.mapNotNull { pkg -> runCatching { packageManager.getPackageUid(pkg, 0) }.getOrNull() }.toSet()
+    }
+
+    /**
+     * Captures the alert apps and the rest of the media as two streams, ducks the music while an
+     * alert plays, and mixes them for the car. Returns false (and the caller uses the single
+     * stream) if the two captures can't be set up — two playback captures on one projection aren't
+     * guaranteed on every system.
+     */
+    private fun beginMixedCapture(token: MediaProjection, alertUids: Set<Int>): Boolean {
+        val rate = CarAudio.sampleRate
+        val channels = CarAudio.channels
+        val mask = if (channels == 1) AudioFormat.CHANNEL_IN_MONO else AudioFormat.CHANNEL_IN_STEREO
+        val format = AudioFormat.Builder()
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setSampleRate(rate)
+            .setChannelMask(mask)
+            .build()
+        val minimum = AudioRecord.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_16BIT)
+        val size = maxOf(minimum, CHUNK_BYTES * BUFFER_CHUNKS)
+        val music: AudioRecord
+        val alert: AudioRecord
+        try {
+            val musicConfig = AudioPlaybackCaptureConfiguration.Builder(token)
+                .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
+                .addMatchingUsage(AudioAttributes.USAGE_GAME)
+                .addMatchingUsage(AudioAttributes.USAGE_UNKNOWN)
+                .apply { alertUids.forEach { excludeUid(it) } }
+                .build()
+            val alertConfig = AudioPlaybackCaptureConfiguration.Builder(token)
+                .apply { alertUids.forEach { addMatchingUid(it) } }
+                .build()
+            music = AudioRecord.Builder()
+                .setAudioPlaybackCaptureConfig(musicConfig).setAudioFormat(format).setBufferSizeInBytes(size).build()
+            alert = AudioRecord.Builder()
+                .setAudioPlaybackCaptureConfig(alertConfig).setAudioFormat(format).setBufferSizeInBytes(size).build()
+            if (music.state != AudioRecord.STATE_INITIALIZED || alert.state != AudioRecord.STATE_INITIALIZED) {
+                runCatching { music.release() }
+                runCatching { alert.release() }
+                GearslipLog.w("audio: the mixer's two captures didn't initialise - using a single stream")
+                return false
+            }
+        } catch (t: Throwable) {
+            GearslipLog.w("audio: couldn't set up the mixer - using a single stream: ${t.message}")
+            return false
+        }
+
+        reading = true
+        thread = Thread({
+            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+            val musicBuf = ByteArray(CHUNK_BYTES)
+            val alertBuf = ByteArray(CHUNK_BYTES)
+            val out = ByteArray(CHUNK_BYTES)
+            val duckTarget = app.seb3thehacker.gearslip.car.CarSettings.musicDuckPercent.value / 100f
+            val alertGain = app.seb3thehacker.gearslip.car.CarSettings.alertGainPercent.value / 100f
+            var duck = 1f
+            try {
+                music.startRecording()
+                alert.startRecording()
+                GearslipLog.i(
+                    "audio: mixer capturing - alert uids=$alertUids, music down to " +
+                        "${(duckTarget * 100).toInt()}% during an alert, alert at ${(alertGain * 100).toInt()}%",
+                )
+                mutePhone()
+                CarAudio.captureStarted()
+                while (reading) {
+                    val n = music.read(musicBuf, 0, musicBuf.size)
+                    if (n <= 0) {
+                        GearslipLog.e("audio: music read returned $n - capture has stopped")
+                        break
+                    }
+                    val an = alert.read(alertBuf, 0, n).coerceAtLeast(0)
+                    var alertPeak = 0
+                    var i = 0
+                    while (i < an - 1) {
+                        val s = ((alertBuf[i].toInt() and 0xFF) or (alertBuf[i + 1].toInt() shl 8)).toShort().toInt()
+                        val v = abs(s); if (v > alertPeak) alertPeak = v
+                        i += 2
+                    }
+                    val goal = if (alertPeak > ALERT_THRESHOLD) duckTarget else 1f
+                    duck += (goal - duck) * DUCK_STEP
+                    var peak = 0
+                    var j = 0
+                    while (j < n - 1) {
+                        val mus = ((musicBuf[j].toInt() and 0xFF) or (musicBuf[j + 1].toInt() shl 8)).toShort().toInt()
+                        val alr = if (j < an - 1) ((alertBuf[j].toInt() and 0xFF) or (alertBuf[j + 1].toInt() shl 8)).toShort().toInt() else 0
+                        var mixed = (mus * duck + alr * alertGain).toInt()
+                        if (mixed > 32767) mixed = 32767 else if (mixed < -32768) mixed = -32768
+                        out[j] = (mixed and 0xFF).toByte()
+                        out[j + 1] = ((mixed shr 8) and 0xFF).toByte()
+                        val av = abs(mixed); if (av > peak) peak = av
+                        j += 2
+                    }
+                    CarAudio.deliver(out, n, peak / 32768f)
+                }
+            } catch (t: Throwable) {
+                GearslipLog.e("audio: mixer loop ended", t)
+            } finally {
+                runCatching { music.stop() }
+                music.release()
+                runCatching { alert.stop() }
+                alert.release()
+                unmutePhone()
+                if (reading) stopSelf()
+                CarAudio.captureStopped()
+            }
+        }, "gearslip-audio-mix").apply { isDaemon = true; start() }
+        return true
+    }
+
+    private fun beginSingleCapture(token: MediaProjection) {
         val rate = CarAudio.sampleRate
         val channels = CarAudio.channels
         val record = try {
@@ -263,6 +383,11 @@ class AudioCaptureService : Service() {
         private const val BUFFER_CHUNKS = 24
         private const val LEVEL_LOG_MS = 3_000L
         private const val SILENCE_MS = 5_000L
+
+        // Mixer: an alert is "playing" above this 16-bit peak, and the music gain moves this
+        // fraction of the way to its goal each chunk, so it fades in and out rather than snapping.
+        private const val ALERT_THRESHOLD = 300
+        private const val DUCK_STEP = 0.25f
 
         private var appContext: Context? = null
 

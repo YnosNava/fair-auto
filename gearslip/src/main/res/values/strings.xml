@@ -1022,6 +1022,11 @@
     <string name="car_apps_mic_allowed">Car microphone allowed</string>
     <string name="car_apps_mic_grant">Let %1$s use the car microphone</string>
     <string name="car_apps_mic_revoke">Stop %1$s using the car microphone</string>
+    <string name="car_apps_alert_on">Ducks the music</string>
+    <string name="car_apps_alert_grant">Make %1$s duck the music when it plays</string>
+    <string name="car_apps_alert_revoke">Stop %1$s ducking the music</string>
+    <string name="settings_music_duck">Music during an alert: %1$d%%</string>
+    <string name="settings_alert_gain">Alert volume: %1$d%%</string>
     <string name="car_apps_remove">Remove %1$s</string>
     <string name="cert_link">Download from a link</string>
     <string name="cert_link_sub">A certificate file you trust, at an address you paste</string>

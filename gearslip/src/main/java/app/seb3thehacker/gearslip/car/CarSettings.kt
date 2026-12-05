@@ -81,6 +81,9 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
     private const val KEY_APP_ORDER = "car_app_order"
     private const val KEY_HIDDEN_APPS = "car_hidden_apps"
     private const val KEY_MIC_APPS = "car_mic_apps"
+    private const val KEY_ALERT_APPS = "car_alert_apps"
+    private const val KEY_MUSIC_DUCK = "car_music_duck_percent"
+    private const val KEY_ALERT_GAIN = "car_alert_gain_percent"
     private const val KEY_CONTACT_TILES = "car_contact_tiles"
     private const val KEY_EXPERIMENTAL_FEATURES = "car_experimental_features"
     private const val KEY_SYSTEM_SPEECH = "car_system_speech"
@@ -139,6 +142,9 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private val appOrderFlow = MutableStateFlow<List<String>>(emptyList())
     private val hiddenAppsFlow = MutableStateFlow<Set<String>>(emptySet())
     private val micAppsFlow = MutableStateFlow<Set<String>>(emptySet())
+    private val alertAppsFlow = MutableStateFlow<Set<String>>(emptySet())
+    private val musicDuckFlow = MutableStateFlow(20)
+    private val alertGainFlow = MutableStateFlow(100)
     private val experimentalFeaturesFlow = MutableStateFlow(false)
     private val systemSpeechFlow = MutableStateFlow(false)
     private val carSensorsFlow = MutableStateFlow(false)
@@ -248,6 +254,39 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         val next = if (allowed) micAppsFlow.value + packageName else micAppsFlow.value - packageName
         micAppsFlow.value = next
         AppSettings.putString(app, KEY_MIC_APPS, next.joinToString(","))
+    }
+
+    /**
+     * Packages marked as alerts: their sound ducks the music when it plays, via fair-auto's
+     * capture mixer. Empty means no mixing (the single-stream capture path is used). Off for
+     * every app until ticked.
+     */
+    val alertApps: StateFlow<Set<String>> = alertAppsFlow
+
+    fun alertApp(packageName: String): Boolean = packageName in alertAppsFlow.value
+
+    fun setAlertApp(packageName: String, on: Boolean) {
+        val next = if (on) alertAppsFlow.value + packageName else alertAppsFlow.value - packageName
+        alertAppsFlow.value = next
+        AppSettings.putString(app, KEY_ALERT_APPS, next.joinToString(","))
+    }
+
+    /** Music volume (%) while an alert is playing. 0 = silent, 100 = unchanged. */
+    val musicDuckPercent: StateFlow<Int> = musicDuckFlow
+
+    fun setMusicDuckPercent(value: Int) {
+        val v = value.coerceIn(0, 100)
+        musicDuckFlow.value = v
+        AppSettings.putString(app, KEY_MUSIC_DUCK, v.toString())
+    }
+
+    /** Alert volume (%). 100 = unchanged, up to 200 to force a quiet alert over the music. */
+    val alertGainPercent: StateFlow<Int> = alertGainFlow
+
+    fun setAlertGainPercent(value: Int) {
+        val v = value.coerceIn(50, 200)
+        alertGainFlow.value = v
+        AppSettings.putString(app, KEY_ALERT_GAIN, v.toString())
     }
 
     /** Flattened component names of the map and media apps used last, brought back on connect. */
@@ -446,6 +485,10 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
             .split(",").filter { it.isNotEmpty() }.toSet()
         micAppsFlow.value = AppSettings.getString(app, KEY_MIC_APPS, "")
             .split(",").filter { it.isNotEmpty() }.toSet()
+        alertAppsFlow.value = AppSettings.getString(app, KEY_ALERT_APPS, "")
+            .split(",").filter { it.isNotEmpty() }.toSet()
+        musicDuckFlow.value = AppSettings.getString(app, KEY_MUSIC_DUCK, "20").toIntOrNull()?.coerceIn(0, 100) ?: 20
+        alertGainFlow.value = AppSettings.getString(app, KEY_ALERT_GAIN, "100").toIntOrNull()?.coerceIn(50, 200) ?: 100
         // Pins saved before hiding also unpinned (see [setAppHidden]).
         pinnedFlow.value -= hiddenAppsFlow.value
         contactTilesFlow.value = ContactTile.decode(AppSettings.getString(app, KEY_CONTACT_TILES, ""))

@@ -965,6 +965,11 @@
     <string name="car_apps_mic_allowed">Micro de la voiture autorisé</string>
     <string name="car_apps_mic_grant">Autoriser %1$s à utiliser le micro de la voiture</string>
     <string name="car_apps_mic_revoke">Retirer à %1$s le micro de la voiture</string>
+    <string name="car_apps_alert_on">Baisse la musique</string>
+    <string name="car_apps_alert_grant">Faire baisser la musique quand %1$s sonne</string>
+    <string name="car_apps_alert_revoke">Ne plus faire baisser la musique pour %1$s</string>
+    <string name="settings_music_duck">Musique pendant une alerte : %1$d%%</string>
+    <string name="settings_alert_gain">Volume des alertes : %1$d%%</string>
     <string name="car_apps_remove">Retirer %1$s</string>
     <string name="cert_link">Télécharger depuis un lien</string>
     <string name="cert_link_sub">Un fichier de certificat de confiance, à une adresse que vous collez</string>

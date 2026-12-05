@@ -301,6 +301,28 @@ private fun CarAudioSetting() {
             ) { Text(stringResource(label), maxLines = 1) }
         }
     }
+    // fair-auto : jauges du mélangeur, seulement en mode « Via fair-auto » et si une appli d'alerte est désignée.
+    val alertApps by app.seb3thehacker.gearslip.car.CarSettings.alertApps.collectAsState()
+    val duck by app.seb3thehacker.gearslip.car.CarSettings.musicDuckPercent.collectAsState()
+    val gain by app.seb3thehacker.gearslip.car.CarSettings.alertGainPercent.collectAsState()
+    if (through && alertApps.isNotEmpty()) {
+        SliderRow(stringResource(R.string.settings_music_duck, duck), duck.toFloat(), 0f..100f) {
+            app.seb3thehacker.gearslip.car.CarSettings.setMusicDuckPercent(it.toInt())
+        }
+        SliderRow(stringResource(R.string.settings_alert_gain, gain), gain.toFloat(), 50f..200f) {
+            app.seb3thehacker.gearslip.car.CarSettings.setAlertGainPercent(it.toInt())
+        }
+    }
+}
+
+@Composable
+private fun SliderRow(label: String, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
+    androidx.compose.foundation.layout.Column(
+        Modifier.fillMaxWidth().padding(start = 56.dp, end = 24.dp, bottom = 8.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyMedium)
+        androidx.compose.material3.Slider(value = value, onValueChange = onChange, valueRange = range)
+    }
 }
 
 /** The phone's Bluetooth address, typed in by hand: Android doesn't let apps read it. */

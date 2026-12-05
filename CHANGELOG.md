@@ -3,6 +3,16 @@
 Graphene Auto's own versions, newest first. Like Gearslip, it is alpha software. Its version
 numbers are its own, not Gearslip's; each release says which Gearslip release it brings in.
 
+## 0.3.6-alpha (unreleased)
+
+### Added
+- A ducking mixer for the car audio. Mark an app as an alert (the warning icon next to it in Apps);
+  fair-auto then captures it on its own and **lowers the music while it plays**, so a speed-camera
+  beep isn't buried under Deezer. Two sliders in Settings → Connection set how far the music drops
+  during an alert and the alert's own volume. Needs the alert app on the media channel. Best effort:
+  it captures two streams, which not every system allows — if it can't, fair-auto falls back to the
+  single stream (no ducking) and says so in the log.
+
 ## 0.3.5-alpha (2026-12-04)
 
 ### Added
