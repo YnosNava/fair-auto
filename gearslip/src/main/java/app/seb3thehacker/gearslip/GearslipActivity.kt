@@ -525,7 +525,9 @@ class GearslipActivity : ComponentActivity(), Projection {
             showCarUi()
             // Asked while fair-auto is still in front: launched from the background, the
             // capture dialog never showed and the drive stayed silent. Step aside once it's answered.
-            if (CarSettings.pipeAudio.value) CarAudio.request()
+            // pipesNow, not pipeAudio: a car that turns Bluetooth music off pipes even in Bluetooth mode,
+            // and asking later, from the car UI, raced moveTaskToBack and lost on a replug.
+            if (CarSettings.pipesNow) CarAudio.request()
             if (stepAsideOnVideo && CarAudio.capture.value != CarAudio.Capture.ASKING) stepAside()
             app.seb3thehacker.gearslip.car.CarKeys.focusSink = { code, down ->
                 runOnUiThread { screenProjector?.dispatchKey(code, down) }
