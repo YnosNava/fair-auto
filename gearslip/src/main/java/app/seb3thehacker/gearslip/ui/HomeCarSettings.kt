@@ -439,8 +439,11 @@ private fun AppRows() {
         // Car screens (Car App Library) may ask for the car's microphone; each needs the driver's yes.
         val micPkg = entry.template?.component?.packageName
         val micOn = micPkg != null && micPkg in micApps
-        // A media app (e.g. a speed-camera alert) can be marked so its sound ducks the music.
+        // Any app can be marked as an alert so its sound ducks the music — including a navigation
+        // or template app like a speed-camera alert, not only a media app.
         val alertPkg = entry.media?.component?.packageName
+            ?: entry.template?.component?.packageName
+            ?: entry.messaging?.packageName
         val alertOn = alertPkg != null && alertPkg in alertApps
         if (i > 0) SettingsDivider()
         SettingsRow(
