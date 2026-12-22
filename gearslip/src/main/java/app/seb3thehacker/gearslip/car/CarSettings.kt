@@ -14,6 +14,12 @@ enum class NightMode { AUTO, DAY, NIGHT }
 /** Distances and temperatures. [AUTO] goes by the phone's region. */
 enum class Units { AUTO, IMPERIAL, METRIC }
 
+/**
+ * The on-screen keyboard's letter layout. [AUTO] follows the phone's language: French → [AZERTY],
+ * German → [QWERTZ], everything else → [QWERTY].
+ */
+enum class KeyboardLayout { AUTO, QWERTY, AZERTY, QWERTZ }
+
 /** Where a new message shows: [NAV_BAR] turns the clock button into it, [CARD] floats a card top right. */
 
 /** The car UI's own colours. Separate from [NightMode], which is about the light outside (the map). */
@@ -93,6 +99,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private const val KEY_DEBUG_BADGE = "debug_badge"
     private const val KEY_SEEN_SAFETY_WARNING = "car_seen_safety_warning"
     private const val KEY_UNITS = "car_units"
+    private const val KEY_KEYBOARD_LAYOUT = "car_keyboard_layout"
     private const val KEY_NAV_BAR = "car_nav_bar"
     private const val KEY_SCREEN_SIZE = "car_screen_size"
     private const val KEY_SCREEN_FIT = "car_screen_fit"
@@ -155,6 +162,8 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private val unitsFlow = MutableStateFlow(Units.AUTO)
 
     val units: StateFlow<Units> = unitsFlow
+    private val keyboardLayoutFlow = MutableStateFlow(KeyboardLayout.AUTO)
+    val keyboardLayout: StateFlow<KeyboardLayout> = keyboardLayoutFlow
 
     private val screenSizeFlow = MutableStateFlow<ScreenSize?>(null)
     private val screenFitFlow = MutableStateFlow(ScreenFit.CROP)
@@ -234,6 +243,11 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         unitsFlow.value = units
         AppSettings.putString(app, KEY_UNITS, units.name)
         Weather.refresh(app, force = true)
+    }
+
+    fun setKeyboardLayout(layout: KeyboardLayout) {
+        keyboardLayoutFlow.value = layout
+        AppSettings.putString(app, KEY_KEYBOARD_LAYOUT, layout.name)
     }
 
     /** Flattened component names of the apps long-pressed onto the nav bar as shortcuts. */
@@ -502,6 +516,9 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         unitsFlow.value = runCatching {
             Units.valueOf(AppSettings.getString(app, KEY_UNITS, Units.AUTO.name))
         }.getOrDefault(Units.AUTO)
+        keyboardLayoutFlow.value = runCatching {
+            KeyboardLayout.valueOf(AppSettings.getString(app, KEY_KEYBOARD_LAYOUT, KeyboardLayout.AUTO.name))
+        }.getOrDefault(KeyboardLayout.AUTO)
         screenSizeFlow.value = ScreenSize.parse(AppSettings.getString(app, KEY_SCREEN_SIZE, ""))
         screenFitFlow.value = runCatching {
             ScreenFit.valueOf(AppSettings.getString(app, KEY_SCREEN_FIT, ScreenFit.CROP.name))

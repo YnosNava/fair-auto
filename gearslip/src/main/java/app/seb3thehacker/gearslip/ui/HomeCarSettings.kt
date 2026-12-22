@@ -62,6 +62,7 @@ import app.seb3thehacker.gearslip.car.LauncherCache
 import app.seb3thehacker.gearslip.car.NavBarMode
 import app.seb3thehacker.gearslip.car.NightMode
 import app.seb3thehacker.gearslip.car.Units
+import app.seb3thehacker.gearslip.car.KeyboardLayout
 import app.seb3thehacker.gearslip.car.theme.GsThemes
 import app.seb3thehacker.gearslip.car.ContactAvatar
 import app.seb3thehacker.gearslip.car.ContactTile
@@ -145,6 +146,13 @@ private fun darkChoices() = listOf(
 private fun nightChoices() = listOf(NightMode.AUTO to stringResource(R.string.choice_auto), NightMode.DAY to stringResource(R.string.choice_night_day), NightMode.NIGHT to stringResource(R.string.choice_night_night))
 @Composable
 private fun unitChoices() = listOf(Units.AUTO to stringResource(R.string.choice_auto), Units.IMPERIAL to stringResource(R.string.choice_units_imperial), Units.METRIC to stringResource(R.string.choice_units_metric))
+@Composable
+private fun keyboardChoices() = listOf(
+    KeyboardLayout.AUTO to stringResource(R.string.choice_auto),
+    KeyboardLayout.QWERTY to "QWERTY",
+    KeyboardLayout.AZERTY to "AZERTY",
+    KeyboardLayout.QWERTZ to "QWERTZ",
+)
 @Composable
 private fun navBarChoices() = listOf(
     NavBarMode.SHOW to stringResource(R.string.choice_nav_show),
@@ -289,6 +297,7 @@ private fun GroupRows(group: CarGroup) {
     val open by CarSettings.openOnConnect.collectAsState()
     val night by CarSettings.nightMode.collectAsState()
     val units by CarSettings.units.collectAsState()
+    val keyboardLayout by CarSettings.keyboardLayout.collectAsState()
     val navBar by CarSettings.navBarMode.collectAsState()
     val pipeAudio by CarSettings.pipeAudio.collectAsState()
     val directionsOverMusic by CarSettings.directionsOverMusic.collectAsState()
@@ -342,6 +351,8 @@ private fun GroupRows(group: CarGroup) {
             Choice(stringResource(R.string.car_map_day_night), nightChoices(), night, CarSettings::setNightMode)
             SettingsDivider()
             Choice(stringResource(R.string.car_units), unitChoices(), units, CarSettings::setUnits)
+            SettingsDivider()
+            Choice(stringResource(R.string.car_keyboard_layout), keyboardChoices(), keyboardLayout, CarSettings::setKeyboardLayout)
         }
         CarGroup.NAV_BAR -> {
             Choice(stringResource(R.string.car_nav_bar), navBarChoices(), navBar, CarSettings::setNavBarMode)

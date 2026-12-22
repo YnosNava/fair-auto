@@ -194,6 +194,7 @@
     <string name="car_buttons">Boutons</string>
     <string name="car_map_day_night">Carte jour/nuit</string>
     <string name="car_units">Unités</string>
+    <string name="car_keyboard_layout">Disposition du clavier</string>
     <string name="car_nav_bar">Barre de navigation</string>
     <string name="car_player_nav_bar">Lecteur dans la barre de navigation</string>
     <string name="car_skip_buttons">Boutons précédent/suivant</string>

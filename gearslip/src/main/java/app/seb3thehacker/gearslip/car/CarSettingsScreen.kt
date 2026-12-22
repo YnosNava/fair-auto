@@ -57,6 +57,7 @@ fun CarSettingsScreen() {
     val launcher by LauncherMode.active.collectAsState()
     val night by CarSettings.nightMode.collectAsState()
     val units by CarSettings.units.collectAsState()
+    val keyboardLayout by CarSettings.keyboardLayout.collectAsState()
     val navBar by CarSettings.navBarMode.collectAsState()
     val screenSize by CarSettings.screenSize.collectAsState()
     val screenFit by CarSettings.screenFit.collectAsState()
@@ -161,6 +162,13 @@ fun CarSettingsScreen() {
                             listOf(Units.AUTO to stringResource(R.string.choice_auto), Units.IMPERIAL to stringResource(R.string.carset_imperial), Units.METRIC to stringResource(R.string.carset_metric)),
                             units,
                         ) { CarSettings.setUnits(it) }
+                    }
+                    item {
+                        ChoiceRow(
+                            stringResource(R.string.car_keyboard_layout),
+                            listOf(KeyboardLayout.AUTO to stringResource(R.string.choice_auto), KeyboardLayout.QWERTY to "QWERTY", KeyboardLayout.AZERTY to "AZERTY", KeyboardLayout.QWERTZ to "QWERTZ"),
+                            keyboardLayout,
+                        ) { CarSettings.setKeyboardLayout(it) }
                     }
                     // Fixes for a head unit that gets its own screen wrong (issue #12), together
                     // and last, since most cars never need them.

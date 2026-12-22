@@ -19,6 +19,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -99,7 +100,8 @@ fun CarKeyboard(
     LaunchedEffect(text) { PhoneTyping.carText(phoneField, text) }
     if (preview) return
 
-    val rows = if (symbols) SYMBOL_ROWS else LETTER_ROWS
+    val layout by CarSettings.keyboardLayout.collectAsState()
+    val rows = if (symbols) SYMBOL_ROWS else lettersFor(layout.resolved())
     val keyHeight = keyHeight(LocalConfiguration.current.screenHeightDp)
 
     CompositionLocalProvider(LocalKeyHeight provides keyHeight) {
@@ -241,6 +243,32 @@ private val LETTER_ROWS = listOf(
     "asdfghjkl".map { it.toString() },
     "zxcvbnm".map { it.toString() },
 )
+
+private val AZERTY_ROWS = listOf(
+    "azertyuiop".map { it.toString() },
+    "qsdfghjklm".map { it.toString() },
+    "wxcvbn".map { it.toString() },
+)
+
+private val QWERTZ_ROWS = listOf(
+    "qwertzuiop".map { it.toString() },
+    "asdfghjkl".map { it.toString() },
+    "yxcvbnm".map { it.toString() },
+)
+
+private fun lettersFor(layout: KeyboardLayout) = when (layout) {
+    KeyboardLayout.AZERTY -> AZERTY_ROWS
+    KeyboardLayout.QWERTZ -> QWERTZ_ROWS
+    else -> LETTER_ROWS
+}
+
+/** [KeyboardLayout.AUTO] turned into a concrete layout, by the phone's language. */
+fun KeyboardLayout.resolved(): KeyboardLayout = if (this != KeyboardLayout.AUTO) this else
+    when (java.util.Locale.getDefault().language) {
+        "fr" -> KeyboardLayout.AZERTY
+        "de" -> KeyboardLayout.QWERTZ
+        else -> KeyboardLayout.QWERTY
+    }
 
 private val SYMBOL_ROWS = listOf(
     "1234567890".map { it.toString() },

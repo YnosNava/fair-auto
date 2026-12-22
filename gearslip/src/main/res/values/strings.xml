@@ -215,6 +215,7 @@
     <string name="car_buttons">Buttons</string>
     <string name="car_map_day_night">Map day/night</string>
     <string name="car_units">Units</string>
+    <string name="car_keyboard_layout">Keyboard layout</string>
     <string name="car_nav_bar">Nav bar</string>
     <string name="car_player_nav_bar">Player in the nav bar</string>
     <string name="car_skip_buttons">Skip buttons</string>
